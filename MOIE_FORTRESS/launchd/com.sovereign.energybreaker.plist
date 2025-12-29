@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+================================================================================
+ENERGY CIRCUIT BREAKER - LaunchAgent
+================================================================================
+Lord Protocol v1.0
+
+This plist runs the Circuit Breaker daemon as the current user.
+It starts automatically at login and restarts if it crashes.
+
+INSTALL:
+    cp com.sovereign.energybreaker.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.sovereign.energybreaker.plist
+
+UNINSTALL:
+    launchctl unload ~/Library/LaunchAgents/com.sovereign.energybreaker.plist
+    rm ~/Library/LaunchAgents/com.sovereign.energybreaker.plist
+
+================================================================================
+-->
+<dict>
+    <!-- Unique identifier -->
+    <key>Label</key>
+    <string>com.sovereign.energybreaker</string>
+    
+    <!-- Command to run -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/lordwilson/STEM_SCAFFOLDING/MOIE_FORTRESS/scripts/circuit_breaker.py</string>
+    </array>
+    
+    <!-- Start at login -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <!-- Restart if it crashes -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    
+    <!-- Throttle restarts (wait 10 seconds) -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    
+    <!-- Working directory -->
+    <key>WorkingDirectory</key>
+    <string>/Users/lordwilson/STEM_SCAFFOLDING/MOIE_FORTRESS</string>
+    
+    <!-- Log output -->
+    <key>StandardOutPath</key>
+    <string>/Users/lordwilson/.cache/energy_breaker/stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/lordwilson/.cache/energy_breaker/stderr.log</string>
+    
+    <!-- Low priority (we save resources) -->
+    <key>ProcessType</key>
+    <string>Background</string>
+    
+    <!-- Nice value (low priority) -->
+    <key>Nice</key>
+    <integer>10</integer>
+</dict>
+</plist>

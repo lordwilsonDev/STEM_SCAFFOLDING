@@ -1,0 +1,46 @@
+# STEM_SCAFFOLDING - Complete System Requirements
+# Install with: pip install -r requirements.txt
+
+# ============================================================================
+# CORE DEPENDENCIES (STEM Scaffolder)
+# ============================================================================
+requests>=2.31.0          # HTTP client for API calls
+pyyaml>=6.0.1            # YAML parsing (config files, XcodeGen)
+jinja2>=3.1.2            # Template rendering (code generation)
+
+# ============================================================================
+# SWARM ORCHESTRATOR DEPENDENCIES
+# ============================================================================
+asyncio>=3.4.3           # Async runtime
+aiofiles>=23.2.1         # Async file I/O
+psutil>=5.9.0            # System metrics
+rich>=13.7.0             # Terminal UI
+pydantic>=2.5.0          # Data validation
+ollama>=0.1.0            # Ollama API client
+httpx>=0.25.0            # Async HTTP client
+colorama>=0.4.6          # Terminal colors
+python-dotenv>=1.0.0     # Environment variables
+
+# ============================================================================
+# OPTIONAL - ADVANCED FEATURES
+# ============================================================================
+# For structured logging:
+# python-json-logger>=2.0.7
+
+# For Prometheus metrics:
+# prometheus-client>=0.19.0
+
+# For web dashboard:
+# flask>=3.0.0
+# flask-socketio>=5.3.5
+
+# For async worker pool performance:
+# uvloop>=0.19.0  # Faster event loop (macOS/Linux only)
+
+# ============================================================================
+# DEVELOPMENT DEPENDENCIES (Optional)
+# ============================================================================
+# pytest>=7.4.0           # Unit testing
+# black>=23.0.0           # Code formatting
+# mypy>=1.7.0             # Type checking
+# flake8>=6.1.0           # Linting

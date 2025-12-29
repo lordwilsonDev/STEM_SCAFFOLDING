@@ -1,0 +1,509 @@
+{
+  "predictions": [
+    {
+      "id": "359d223fb2c6",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 30,
+      "probability": 0.012328767123287671,
+      "description": "Potential kernel compatibility drift within 30 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401201",
+      "invalidated": false
+    },
+    {
+      "id": "e66867373a95",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 90,
+      "probability": 0.03698630136986301,
+      "description": "Potential kernel compatibility drift within 90 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401206",
+      "invalidated": false
+    },
+    {
+      "id": "eae1b6fe40a7",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 90,
+      "probability": 0.07397260273972601,
+      "description": "Dependency deprecation risk within 90 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401210",
+      "invalidated": false
+    },
+    {
+      "id": "0267f5e800bd",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 180,
+      "probability": 0.07397260273972601,
+      "description": "Potential kernel compatibility drift within 180 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401213",
+      "invalidated": false
+    },
+    {
+      "id": "9b9dfbc40763",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 180,
+      "probability": 0.14794520547945203,
+      "description": "Dependency deprecation risk within 180 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401216",
+      "invalidated": false
+    },
+    {
+      "id": "5c9cd5a37cc6",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 180,
+      "probability": 0.049315068493150684,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401219",
+      "invalidated": false
+    },
+    {
+      "id": "7ce4e02cfb69",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 365,
+      "probability": 0.15,
+      "description": "Potential kernel compatibility drift within 365 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401222",
+      "invalidated": false
+    },
+    {
+      "id": "cd7bbcce90ea",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 365,
+      "probability": 0.3,
+      "description": "Dependency deprecation risk within 365 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401226",
+      "invalidated": false
+    },
+    {
+      "id": "66efb37b8855",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 365,
+      "probability": 0.1,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.401229",
+      "invalidated": false
+    },
+    {
+      "id": "9f8753e06d80",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 30,
+      "probability": 0.012328767123287671,
+      "description": "Potential kernel compatibility drift within 30 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605395",
+      "invalidated": false
+    },
+    {
+      "id": "d56d70e5b800",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 90,
+      "probability": 0.03698630136986301,
+      "description": "Potential kernel compatibility drift within 90 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605402",
+      "invalidated": false
+    },
+    {
+      "id": "a628507e0bc1",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 90,
+      "probability": 0.07397260273972601,
+      "description": "Dependency deprecation risk within 90 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605406",
+      "invalidated": false
+    },
+    {
+      "id": "3e4210fc2658",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 180,
+      "probability": 0.07397260273972601,
+      "description": "Potential kernel compatibility drift within 180 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605409",
+      "invalidated": false
+    },
+    {
+      "id": "77aa3e6525a8",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 180,
+      "probability": 0.14794520547945203,
+      "description": "Dependency deprecation risk within 180 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605412",
+      "invalidated": false
+    },
+    {
+      "id": "511b6736f654",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 180,
+      "probability": 0.049315068493150684,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605415",
+      "invalidated": false
+    },
+    {
+      "id": "44d3730c092d",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 365,
+      "probability": 0.15,
+      "description": "Potential kernel compatibility drift within 365 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605417",
+      "invalidated": false
+    },
+    {
+      "id": "745b4738e754",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 365,
+      "probability": 0.3,
+      "description": "Dependency deprecation risk within 365 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605420",
+      "invalidated": false
+    },
+    {
+      "id": "1027dd38e08f",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 365,
+      "probability": 0.1,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:27.605423",
+      "invalidated": false
+    },
+    {
+      "id": "d26a22a88b61",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 30,
+      "probability": 0.012328767123287671,
+      "description": "Potential kernel compatibility drift within 30 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064902",
+      "invalidated": false
+    },
+    {
+      "id": "8842fb5805a5",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 90,
+      "probability": 0.03698630136986301,
+      "description": "Potential kernel compatibility drift within 90 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064916",
+      "invalidated": false
+    },
+    {
+      "id": "7f23ed54805b",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 90,
+      "probability": 0.07397260273972601,
+      "description": "Dependency deprecation risk within 90 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064924",
+      "invalidated": false
+    },
+    {
+      "id": "c6bb1e92e59b",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 180,
+      "probability": 0.07397260273972601,
+      "description": "Potential kernel compatibility drift within 180 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064949",
+      "invalidated": false
+    },
+    {
+      "id": "6b00d77f8218",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 180,
+      "probability": 0.14794520547945203,
+      "description": "Dependency deprecation risk within 180 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064959",
+      "invalidated": false
+    },
+    {
+      "id": "e3d6fb0410c5",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 180,
+      "probability": 0.049315068493150684,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064966",
+      "invalidated": false
+    },
+    {
+      "id": "3ae0ca59f5f5",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 365,
+      "probability": 0.15,
+      "description": "Potential kernel compatibility drift within 365 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064988",
+      "invalidated": false
+    },
+    {
+      "id": "1eab55b3fb1b",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 365,
+      "probability": 0.3,
+      "description": "Dependency deprecation risk within 365 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.064997",
+      "invalidated": false
+    },
+    {
+      "id": "652ca5ef310e",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 365,
+      "probability": 0.1,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.065005",
+      "invalidated": false
+    },
+    {
+      "id": "4143e580185b",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 30,
+      "probability": 0.012328767123287671,
+      "description": "Potential kernel compatibility drift within 30 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113626",
+      "invalidated": false
+    },
+    {
+      "id": "2cf6c0c4984d",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 90,
+      "probability": 0.03698630136986301,
+      "description": "Potential kernel compatibility drift within 90 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113632",
+      "invalidated": false
+    },
+    {
+      "id": "c08177f22efd",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 90,
+      "probability": 0.07397260273972601,
+      "description": "Dependency deprecation risk within 90 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113635",
+      "invalidated": false
+    },
+    {
+      "id": "d38a5008eede",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 180,
+      "probability": 0.07397260273972601,
+      "description": "Potential kernel compatibility drift within 180 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113638",
+      "invalidated": false
+    },
+    {
+      "id": "75689f61b403",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 180,
+      "probability": 0.14794520547945203,
+      "description": "Dependency deprecation risk within 180 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113641",
+      "invalidated": false
+    },
+    {
+      "id": "8f283c56aee4",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 180,
+      "probability": 0.049315068493150684,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113644",
+      "invalidated": false
+    },
+    {
+      "id": "837c878871f9",
+      "prediction_type": "kernel_drift",
+      "horizon_days": 365,
+      "probability": 0.15,
+      "description": "Potential kernel compatibility drift within 365 days",
+      "preventive_actions": [
+        "Pin macOS version in deployment spec",
+        "Implement eBPF validation for kernel calls",
+        "Create fallback paths for deprecated APIs"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113646",
+      "invalidated": false
+    },
+    {
+      "id": "6026bb13f804",
+      "prediction_type": "dependency_rot",
+      "horizon_days": 365,
+      "probability": 0.3,
+      "description": "Dependency deprecation risk within 365 days",
+      "preventive_actions": [
+        "Audit all dependencies with > 6 month last update",
+        "Create abstraction layers for volatile deps",
+        "Implement alternative fallback packages"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113648",
+      "invalidated": false
+    },
+    {
+      "id": "1c81bb39f1fc",
+      "prediction_type": "hardware_degradation",
+      "horizon_days": 365,
+      "probability": 0.1,
+      "description": "SSD wear or thermal component degradation risk",
+      "preventive_actions": [
+        "Implement SMART monitoring for SSD health",
+        "Reduce write amplification in cache layers",
+        "Plan hardware refresh cycle"
+      ],
+      "predicted_at": "2025-12-29T03:31:56.113651",
+      "invalidated": false
+    }
+  ],
+  "last_forecast": "2025-12-29T03:31:56.113709"
+}

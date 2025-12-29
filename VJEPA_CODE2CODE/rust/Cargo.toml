@@ -1,0 +1,63 @@
+[package]
+name = "latent-guardian"
+version = "0.1.0"
+edition = "2021"
+description = "V-JEPA Code-to-Code Latent Guardian with Secure Enclave"
+authors = ["Lord Protocol"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# FFT for STFT pipeline
+rustfft = "6.2"
+
+# HTTP client for MLX bridge
+reqwest = { version = "0.11", features = ["json"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Redis for vector database
+redis = { version = "0.25", features = ["tokio-comp", "connection-manager"] }
+
+# Cryptography
+sha2 = "0.10"
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+rand = "0.8"
+
+# Apple Security Framework (macOS only)
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "2.9"
+core-foundation = "0.9"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Numeric
+ndarray = "0.15"
+num-complex = "0.4"
+
+# Half-precision floats
+half = { version = "2.3", features = ["serde"] }
+
+[[bin]]
+name = "latent-guardian"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

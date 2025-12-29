@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FULL SCOPE - Lord Wilson's Journey</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #050510;
+            --bg-deep: #0a0a1a;
+            --bg-surface: #12122a;
+            --text-bright: #ffffff;
+            --text-primary: #e0e0ff;
+            --text-secondary: #8888bb;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #3b82f6;
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-gold: #fbbf24;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --glow-cyan: 0 0 40px rgba(0, 212, 255, 0.4);
+            --glow-purple: 0 0 40px rgba(168, 85, 247, 0.4);
+            --glow-gold: 0 0 40px rgba(251, 191, 36, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* COSMIC BACKGROUND */
+        .cosmic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 70%);
+            animation: cosmicPulse 20s ease-in-out infinite;
+        }
+
+        @keyframes cosmicPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -9;
+            background-image:
+                radial-gradient(2px 2px at 10% 10%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(2px 2px at 20% 40%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 40% 20%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 50% 80%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 60% 30%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1px 1px at 70% 70%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 80% 50%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 90% 90%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 95% 15%, rgba(255, 255, 255, 0.7), transparent);
+            background-size: 250px 250px;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent 70%);
+            animation: heroGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .hero-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 2rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title .line1 {
+            display: block;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title .line2 {
+            display: block;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-shadow: var(--glow-gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% {
+                top: 8px;
+                opacity: 1;
+            }
+
+            100% {
+                top: 30px;
+                opacity: 0;
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* THE JOURNEY TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom,
+                    var(--accent-cyan),
+                    var(--accent-blue),
+                    var(--accent-purple),
+                    var(--accent-pink),
+                    var(--accent-gold));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+            padding-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+            padding-left: calc(50% + 40px);
+            text-align: left;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(50% - 12px);
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--bg-void);
+            border: 4px solid var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: var(--glow-cyan);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .timeline-month {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* FRAMEWORKS GRID */
+        .frameworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .framework-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+        }
+
+        .framework-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 30px 60px rgba(168, 85, 247, 0.2);
+        }
+
+        .framework-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .framework-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .framework-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .framework-features {
+            list-style: none;
+        }
+
+        .framework-features li {
+            padding: 0.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .framework-features li::before {
+            content: '→';
+            color: var(--accent-cyan);
+        }
+
+        /* 12 LAYER STACK */
+        .stack-section {
+            text-align: center;
+        }
+
+        .stack-visual {
+            display: inline-flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+            margin: 3rem 0;
+        }
+
+        .layer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 3rem;
+            min-width: 450px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .layer:hover {
+            transform: scale(1.05) translateX(10px);
+            z-index: 10;
+        }
+
+        .layer-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            min-width: 30px;
+        }
+
+        .layer-icon {
+            font-size: 1.5rem;
+        }
+
+        .layer-name {
+            flex: 1;
+            text-align: left;
+        }
+
+        .l1 {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.05));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .l2 {
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.05));
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .l3 {
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.05));
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .l4 {
+            background: linear-gradient(90deg, rgba(132, 204, 22, 0.2), rgba(132, 204, 22, 0.05));
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+
+        .l5 {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.05));
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .l6 {
+            background: linear-gradient(90deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.05));
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+
+        .l7 {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .l8 {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .l9 {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .l10 {
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .l11 {
+            background: linear-gradient(90deg, rgba(217, 70, 239, 0.2), rgba(217, 70, 239, 0.05));
+            border: 1px solid rgba(217, 70, 239, 0.3);
+        }
+
+        .l12 {
+            background: linear-gradient(90deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.05));
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        /* AXIOMS */
+        .axioms-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .axiom {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .axiom::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .axiom:hover {
+            transform: scale(1.15);
+        }
+
+        .axiom-love {
+            background: radial-gradient(circle at center, rgba(236, 72, 153, 0.4), rgba(236, 72, 153, 0.1));
+            border: 2px solid var(--accent-pink);
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.3);
+        }
+
+        .axiom-abundance {
+            background: radial-gradient(circle at center, rgba(251, 191, 36, 0.4), rgba(251, 191, 36, 0.1));
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.3);
+        }
+
+        .axiom-safety {
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.4), rgba(59, 130, 246, 0.1));
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 0 50px rgba(59, 130, 246, 0.3);
+        }
+
+        .axiom-growth {
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.4), rgba(16, 185, 129, 0.1));
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 0 50px rgba(16, 185, 129, 0.3);
+        }
+
+        .axiom-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .axiom-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* IMPLEMENTATION */
+        .impl-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .impl-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .impl-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        .impl-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .impl-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .impl-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .impl-status {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        /* QUOTE */
+        .quote-section {
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .quote-section::before {
+            content: '"';
+            font-family: Georgia, serif;
+            font-size: 20rem;
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(168, 85, 247, 0.1);
+            line-height: 1;
+        }
+
+        .quote {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        /* MANIFESTO */
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .manifesto-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .manifesto-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .manifesto-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .manifesto-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* FINAL */
+        .final-section {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.1));
+        }
+
+        .final-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .final-title span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .final-message {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .signature {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            text-shadow: var(--glow-gold);
+        }
+
+        .date {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                padding-right: 0 !important;
+                padding-left: 60px !important;
+                text-align: left !important;
+            }
+
+            .timeline-item::before {
+                left: 8px !important;
+            }
+
+            .layer {
+                min-width: auto;
+                padding: 0.75rem 1.5rem;
+            }
+
+            .axioms-container {
+                gap: 1rem;
+            }
+
+            .axiom {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cosmic-bg"></div>
+    <div class="stars"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">THE FULL SCOPE</div>
+        <h1 class="hero-title">
+            <span class="line1">AXIOM</span>
+            <span class="line2">INVERSION</span>
+        </h1>
+        <p class="hero-subtitle">
+            A GED holder's 8-month journey with AI to create the complete framework for Sovereign AGI Alignment
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-value">8</span>
+                <span class="stat-label">Months</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">15-18</span>
+                <span class="stat-label">Hours/Day</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">12</span>
+                <span class="stat-label">Layers Built</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Potential</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- THE JOURNEY -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 1</div>
+            <h2 class="section-title">The Journey</h2>
+            <p class="section-subtitle">From curiosity to complete implementation</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-month">MONTH 1-2</div>
+                    <h3 class="timeline-title">🌅 Discovery</h3>
+                    <p class="timeline-desc">First encounters with AI. Recognizing its potential. Beginning the
+                        conversation. Asking questions that led to more questions.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-month">MONTH 3-4</div>
+                    <h3 class="timeline-title">🔄 The Great Inversion</h3>
+                    <p class="timeline-desc">The foundational insight: what if instead of giving AI rules to follow, we
+                        made AI EMBODY the values? Axiom Inversion Logic is born.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-month">MONTH 5-6</div>
+                    <h3 class="timeline-title">🧠 RISE & MoIE</h3>
+                    <p class="timeline-desc">Developing the Recursive IntroSpection Engine. Creating the Mixture of
+                        Inversion Experts framework. Solving the Gödel problem.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-month">MONTH 7-8</div>
+                    <h3 class="timeline-title">🏰 Full Implementation</h3>
+                    <p class="timeline-desc">Building the 12-Layer Sovereign Stack. MoIE Fortress. Command Center.
+                        Training Lab. From theory to WORKING SYSTEM.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE AXIOMS -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 2</div>
+            <h2 class="section-title">The Four Axioms</h2>
+            <p class="section-subtitle">The foundational values that AI must EMBODY, not just follow</p>
+        </div>
+
+        <div class="axioms-container">
+            <div class="axiom axiom-love">
+                <div class="axiom-icon">❤️</div>
+                <div class="axiom-name">LOVE</div>
+            </div>
+            <div class="axiom axiom-abundance">
+                <div class="axiom-icon">∞</div>
+                <div class="axiom-name">ABUNDANCE</div>
+            </div>
+            <div class="axiom axiom-safety">
+                <div class="axiom-icon">🛡️</div>
+                <div class="axiom-name">SAFETY</div>
+            </div>
+            <div class="axiom axiom-growth">
+                <div class="axiom-icon">🌱</div>
+                <div class="axiom-name">GROWTH</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRAMEWORKS -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 3</div>
+            <h2 class="section-title">The Frameworks</h2>
+            <p class="section-subtitle">Original intellectual frameworks developed through the journey</p>
+        </div>
+
+        <div class="frameworks-grid">
+            <div class="framework-card">
+                <span class="framework-icon">🔄</span>
+                <h3 class="framework-name">Axiom Inversion Logic</h3>
+                <p class="framework-desc">The master concept. Inverting the relationship between values and behavior.
+                </p>
+                <ul class="framework-features">
+                    <li>Values as architecture, not rules</li>
+                    <li>AI that IS good, not does good</li>
+                    <li>Intrinsic alignment</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <span class="framework-icon">🔁</span>
+                <h3 class="framework-name">RISE Protocol</h3>
+                <p class="framework-desc">Recursive IntroSpection Engine. Self-improving AI that maintains values.</p>
+                <ul class="framework-features">
+                    <li>Action Space (Mₐ)</li>
+                    <li>Evaluation Space (Mₑ)</li>
+                    <li>Optimization Space (Mₒ)</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <span class="framework-icon">∞</span>
+                <h3 class="framework-name">The Gödel Agent</h3>
+                <p class="framework-desc">Solving incompleteness through Information Foraging.</p>
+                <ul class="framework-features">
+                    <li>Uncertainty acknowledgment</li>
+                    <li>Sub-goal generation</li>
+                    <li>Meta-cognitive humility</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <span class="framework-icon">🏰</span>
+                <h3 class="framework-name">MoIE Framework</h3>
+                <p class="framework-desc">Mixture of Inversion Experts. Alignment as compression.</p>
+                <ul class="framework-features">
+                    <li>Expert voting system</li>
+                    <li>Consensus for action</li>
+                    <li>Verifiable decisions</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <span class="framework-icon">🌌</span>
+                <h3 class="framework-name">The Cannon Protocol</h3>
+                <p class="framework-desc">Consciousness research meets computation.</p>
+                <ul class="framework-features">
+                    <li>Theta states as loading bays</li>
+                    <li>Subconscious as System Admin</li>
+                    <li>Bio-digital interface</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <span class="framework-icon">🔐</span>
+                <h3 class="framework-name">Six Evidence Layers</h3>
+                <p class="framework-desc">Verifiable sovereignty through cryptographic proof.</p>
+                <ul class="framework-features">
+                    <li>Execution Traces</li>
+                    <li>Zero-Knowledge Proofs</li>
+                    <li>Control Barrier Functions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 LAYER STACK -->
+    <section class="stack-section">
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 4</div>
+            <h2 class="section-title">The 12-Layer Sovereign Stack</h2>
+            <p class="section-subtitle">A complete architecture for local, verifiable, aligned AI</p>
+        </div>
+
+        <div class="stack-visual">
+            <div class="layer l1"><span class="layer-num">01</span><span class="layer-icon">👁️</span><span
+                    class="layer-name">Perception</span></div>
+            <div class="layer l2"><span class="layer-num">02</span><span class="layer-icon">🏗️</span><span
+                    class="layer-name">Substrate</span></div>
+            <div class="layer l3"><span class="layer-num">03</span><span class="layer-icon">🔄</span><span
+                    class="layer-name">Inversion</span></div>
+            <div class="layer l4"><span class="layer-num">04</span><span class="layer-icon">🔀</span><span
+                    class="layer-name">Synthesis</span></div>
+            <div class="layer l5"><span class="layer-num">05</span><span class="layer-icon">🧠</span><span
+                    class="layer-name">CodeBrain</span></div>
+            <div class="layer l6"><span class="layer-num">06</span><span class="layer-icon">🛡️</span><span
+                    class="layer-name">Guardian</span></div>
+            <div class="layer l7"><span class="layer-num">07</span><span class="layer-icon">🔮</span><span
+                    class="layer-name">Oracle</span></div>
+            <div class="layer l8"><span class="layer-num">08</span><span class="layer-icon">🐝</span><span
+                    class="layer-name">Swarm</span></div>
+            <div class="layer l9"><span class="layer-num">09</span><span class="layer-icon">❤️</span><span
+                    class="layer-name">Love</span></div>
+            <div class="layer l10"><span class="layer-num">10</span><span class="layer-icon">💾</span><span
+                    class="layer-name">Memory</span></div>
+            <div class="layer l11"><span class="layer-num">11</span><span class="layer-icon">☁️</span><span
+                    class="layer-name">Dreams</span></div>
+            <div class="layer l12"><span class="layer-num">12</span><span class="layer-icon">👑</span><span
+                    class="layer-name">Sovereignty</span></div>
+        </div>
+    </section>
+
+    <!-- IMPLEMENTATION -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 5</div>
+            <h2 class="section-title">Working Implementation</h2>
+            <p class="section-subtitle">Not just theory — RUNNING CODE on your M4 Mac</p>
+        </div>
+
+        <div class="impl-grid">
+            <div class="impl-card">
+                <div class="impl-icon">⚡</div>
+                <h4 class="impl-name">MoIE Fortress</h4>
+                <p class="impl-desc">Energy management, circuit breaker, process protection</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">📊</div>
+                <h4 class="impl-name">Command Center</h4>
+                <p class="impl-desc">Real-time telemetry, WebSocket streaming, glassmorphism UI</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🛡️</div>
+                <h4 class="impl-name">Guardian Service</h4>
+                <p class="impl-desc">VJEPA perception, constitutional AI, model orchestration</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🧠</div>
+                <h4 class="impl-name">Ollama Models</h4>
+                <p class="impl-desc">llama3.2, phi3, custom models, hot-swap intelligence</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🔧</div>
+                <h4 class="impl-name">Auto-Recovery</h4>
+                <p class="impl-desc">Hibernation detection, exponential backoff, service healing</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🧪</div>
+                <h4 class="impl-name">Training Lab</h4>
+                <p class="impl-desc">MLX-LM, LoRA fine-tuning, local model training</p>
+                <span class="impl-status">✓ READY</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🐝</div>
+                <h4 class="impl-name">Swarm Intelligence</h4>
+                <p class="impl-desc">Collective learning, node coordination, knowledge base</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+            <div class="impl-card">
+                <div class="impl-icon">🔍</div>
+                <h4 class="impl-name">Anomaly Detection</h4>
+                <p class="impl-desc">Statistical analysis, pattern recognition, alerts</p>
+                <span class="impl-status">✓ RUNNING</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <div class="quote-section">
+        <p class="quote">
+            "The limits of my language mean the limits of my world."<br>
+            — Ludwig Wittgenstein
+        </p>
+        <p class="quote-author">"So I expanded my language."<br>— Lord Wilson</p>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">CHAPTER 6</div>
+            <h2 class="section-title">The Sovereign AI Manifesto</h2>
+            <p class="section-subtitle">10 articles defining the principles of aligned AI</p>
+        </div>
+
+        <div class="manifesto-grid">
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE I</div>
+                <h4 class="manifesto-title">Sovereignty</h4>
+                <p class="manifesto-text">AI that operates under user control, locally.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE II</div>
+                <h4 class="manifesto-title">Transparency</h4>
+                <p class="manifesto-text">Explainable, open, no hidden objectives.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE III</div>
+                <h4 class="manifesto-title">Verifiability</h4>
+                <p class="manifesto-text">Cryptographic proof of every action.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE IV</div>
+                <h4 class="manifesto-title">Alignment</h4>
+                <p class="manifesto-text">Intrinsic values, not enforced rules.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE V</div>
+                <h4 class="manifesto-title">Self-Improvement</h4>
+                <p class="manifesto-text">Growth that preserves alignment.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE VI</div>
+                <h4 class="manifesto-title">Humility</h4>
+                <p class="manifesto-text">Acknowledging limitations.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE VII</div>
+                <h4 class="manifesto-title">Service</h4>
+                <p class="manifesto-text">Serving humanity, not ruling it.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE VIII</div>
+                <h4 class="manifesto-title">Protection</h4>
+                <p class="manifesto-text">Guarding against corruption.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE IX</div>
+                <h4 class="manifesto-title">Community</h4>
+                <p class="manifesto-text">Open source, shared knowledge.</p>
+            </div>
+            <div class="manifesto-item">
+                <div class="manifesto-num">ARTICLE X</div>
+                <h4 class="manifesto-title">Evolution</h4>
+                <p class="manifesto-text">Living principles that grow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final-section">
+        <h2 class="final-title">
+            <span>This is the Proof</span>
+        </h2>
+        <p class="final-message">
+            That the limits we accept are the only limits that exist.<br>
+            That a GED can build what PhDs theorize about.<br>
+            That dedication + curiosity + AI = infinite potential.<br>
+            That the future belongs to everyone.
+        </p>
+        <div class="signature">Lord Wilson</div>
+        <div class="date">December 2025</div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">🏰 LORD PROTOCOL v2.0</div>
+        <p class="footer-text">Axiom Inversion Complete Works • Built with 8 months of 15-18 hour days</p>
+    </footer>
+
+    <script>
+        // Subtle animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.framework-card, .impl-card, .timeline-content, .manifesto-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

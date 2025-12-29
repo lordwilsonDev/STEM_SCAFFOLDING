@@ -1,0 +1,18 @@
+dependencies:
+- cryptography
+- pyotp
+- argon2-cffi
+environment:
+  ENCRYPTION_REQUIRED: 'true'
+  SECURITY_MODE: paranoid
+  TELEMETRY_DISABLED: 'true'
+layers:
+  emphasized:
+  - Layer_06_Guardian
+  - Layer_09_Love
+  suppressed:
+  - Layer_11_Dreams
+system:
+  generated_at: '2025-12-29T03:31:56.277582'
+  name: SecureFortress
+  stencil: Security-Inverted

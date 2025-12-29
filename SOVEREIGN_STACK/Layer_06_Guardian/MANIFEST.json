@@ -1,0 +1,9 @@
+{
+    "layer": 06,
+    "name": "Guardian",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["safety", "filters", "policies", "boundaries"],
+    "dependencies": [],
+    "health": "unknown"
+}

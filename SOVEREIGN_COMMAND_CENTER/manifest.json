@@ -1,0 +1,70 @@
+{
+    "name": "Sovereign Command Center",
+    "version": "2.0.0",
+    "description": "Central control hub for the Sovereign AI Stack",
+    "author": "Lord Protocol",
+    "created": "2025-12-29",
+    "components": {
+        "telemetry_aggregator": {
+            "description": "Unified metrics collection with Redis persistence",
+            "port": 8888
+        },
+        "auto_recovery": {
+            "description": "Intelligent service recovery with backoff"
+        },
+        "health_monitor": {
+            "description": "Unified heartbeat monitoring"
+        },
+        "model_hotswap": {
+            "description": "Dynamic Ollama model management"
+        },
+        "load_balancer": {
+            "description": "Adaptive load balancing"
+        },
+        "alert_engine": {
+            "description": "macOS notifications with cooldown"
+        },
+        "anomaly_detector": {
+            "description": "Statistical anomaly detection"
+        },
+        "resource_optimizer": {
+            "description": "Process prioritization"
+        },
+        "swarm_intelligence": {
+            "description": "Collective learning and coordination"
+        },
+        "performance_profiler": {
+            "description": "Live profiling with baselines"
+        },
+        "api_gateway": {
+            "description": "Unified API gateway",
+            "port": 9000
+        },
+        "integration_hub": {
+            "description": "Webhooks and Shortcuts integration"
+        },
+        "chaos_engineer": {
+            "description": "Controlled chaos testing"
+        },
+        "metrics_exporter": {
+            "description": "Prometheus and JSON export",
+            "port": 9090
+        }
+    },
+    "dashboard": {
+        "web": "http://localhost:8888",
+        "cli": "python3 scripts/cli_dashboard.py"
+    },
+    "features": [
+        "Real-time telemetry",
+        "Auto-recovery with backoff",
+        "Model hot-swapping",
+        "Swarm intelligence",
+        "Anomaly detection",
+        "Chaos engineering",
+        "Prometheus metrics",
+        "WebSocket streaming",
+        "macOS notifications",
+        "Glassmorphism UI"
+    ]
+}

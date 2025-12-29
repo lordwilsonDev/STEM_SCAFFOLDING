@@ -1,0 +1,85 @@
+# Sovereign AI Orchestrator - .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Databases (local data)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup.*
+
+# Metrics & State (keep structure, ignore data)
+data/*.db
+data/*.json
+!data/.gitkeep
+
+# Genesis outputs
+.xcodeproj_hash
+/tmp/injection_count.txt
+/tmp/genesis_baseline.txt
+/tmp/m1_memory_reservation.lock
+
+# asitop (external dependency)
+asitop/
+
+# Python daemon PIDs
+*.pid
+
+# Compiled Swift (if integrating)
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Documentation builds (if using Sphinx)
+docs/_build/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Environment variables
+.env
+.env.local
+
+# Backups
+*.backup.*
+
+# Keep these directories but ignore contents
+!logs/.gitkeep
+!data/.gitkeep

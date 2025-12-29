@@ -1,0 +1,247 @@
+# =============================================================================
+# SOVEREIGN COMMAND CENTER - TUNABLE THRESHOLDS
+# =============================================================================
+# Lord Protocol v2.0 - Dynamic Configuration System
+# 
+# All thresholds can be hot-reloaded without restarting services.
+# Use the API at /api/config/reload to apply changes.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# CIRCUIT BREAKER THRESHOLDS
+# -----------------------------------------------------------------------------
+circuit_breaker:
+  memory:
+    # Warning threshold - system enters degraded mode
+    warning_percent: 70.0
+    
+    # Critical threshold - triggers hibernation of heavy processes
+    critical_percent: 85.0
+    
+    # Panic threshold - emergency shutdown of non-essential services
+    panic_percent: 95.0
+    
+    # Cooldown period after hibernation (seconds)
+    cooldown_seconds: 30
+    
+    # Minimum free memory to maintain (MB)
+    min_free_mb: 1024
+
+  thermal:
+    # Warning threshold (Celsius)
+    warning_celsius: 75.0
+    
+    # Critical threshold - throttle all AI workloads
+    critical_celsius: 90.0
+    
+    # States that trigger hibernation
+    trip_states: ["Serious", "Critical"]
+    
+    # Enable automatic P-core downshift on thermal warning
+    auto_pcore_downshift: true
+
+  polling:
+    # Base polling interval (seconds)
+    base_interval_sec: 5
+    
+    # Aggressive polling interval when in warning state
+    warning_interval_sec: 2
+    
+    # Minimum interval during critical state
+    critical_interval_sec: 1
+
+# -----------------------------------------------------------------------------
+# AUTO-RECOVERY CONFIGURATION
+# -----------------------------------------------------------------------------
+auto_recovery:
+  # Enable automatic recovery of hibernated processes
+  enabled: true
+  
+  # Wait time before attempting recovery (seconds)
+  recovery_delay_sec: 60
+  
+  # Maximum recovery attempts before giving up
+  max_attempts: 3
+  
+  # Backoff multiplier between attempts
+  backoff_multiplier: 2.0
+  
+  # Services to auto-recover (in priority order)
+  priority_services:
+    - name: "guardian"
+      port: 8080
+      critical: true
+      restart_command: "python3 guardian-service/src/main.py"
+      
+    - name: "ollama"
+      port: 11434
+      critical: true
+      restart_command: "ollama serve"
+      
+    - name: "codebrain"
+      port: 8080
+      critical: false
+      restart_command: "python3 mlx_model_server.py"
+      
+    - name: "axiom_bridge"
+      port: 8005
+      critical: false
+      restart_command: "python3 axiom_bridge_http.py"
+
+  # Memory threshold before allowing recovery
+  safe_memory_percent: 60.0
+  
+  # Thermal threshold before allowing recovery
+  safe_thermal_celsius: 70.0
+
+# -----------------------------------------------------------------------------
+# MODEL HOT-SWAP CONFIGURATION
+# -----------------------------------------------------------------------------
+model_hotswap:
+  # Enable intelligent model swapping
+  enabled: true
+  
+  # Default model for normal operation
+  default_model: "llama3:latest"
+  
+  # Lightweight model for high-load periods
+  lightweight_model: "llama3.2:1b"
+  
+  # Guardian model (always prioritized)
+  guardian_model: "vjepa-guardian:latest"
+  
+  # Memory thresholds for model decisions
+  thresholds:
+    # Below this: use full models
+    low_pressure_percent: 50.0
+    
+    # Above this: swap to lightweight
+    high_pressure_percent: 75.0
+    
+    # Above this: unload non-essential models
+    critical_pressure_percent: 85.0
+  
+  # Models that should never be unloaded
+  protected_models:
+    - "vjepa-guardian:latest"
+  
+  # Models to unload first during memory pressure
+  expendable_models:
+    - "phi3:latest"
+    - "llama3:latest"
+
+# -----------------------------------------------------------------------------
+# TELEMETRY AGGREGATION
+# -----------------------------------------------------------------------------
+telemetry:
+  # Enable unified telemetry collection
+  enabled: true
+  
+  # Collection interval (seconds)
+  interval_sec: 5
+  
+  # Data retention period (hours)
+  retention_hours: 24
+  
+  # Enable Redis persistence
+  use_redis: true
+  redis_key_prefix: "sovereign:telemetry:"
+  
+  # Metrics to collect
+  collect:
+    - system_memory
+    - system_cpu
+    - process_list
+    - thermal_state
+    - breaker_state
+    - model_status
+    - service_health
+  
+  # Export formats
+  export:
+    json: true
+    prometheus: false
+    websocket: true
+
+# -----------------------------------------------------------------------------
+# DASHBOARD CONFIGURATION
+# -----------------------------------------------------------------------------
+dashboard:
+  # Server settings
+  host: "0.0.0.0"
+  port: 8888
+  
+  # Enable WebSocket real-time updates
+  websocket_enabled: true
+  websocket_port: 8889
+  
+  # Refresh intervals (ms)
+  refresh_intervals:
+    metrics: 1000
+    services: 5000
+    logs: 2000
+  
+  # Theme settings
+  theme:
+    mode: "dark"
+    accent_color: "#00D4FF"
+    glassmorphism: true
+    animations: true
+
+# -----------------------------------------------------------------------------
+# LOAD BALANCER CONFIGURATION
+# -----------------------------------------------------------------------------
+load_balancer:
+  # Enable dynamic load balancing
+  enabled: true
+  
+  # Balancing strategy: round_robin, least_connections, adaptive
+  strategy: "adaptive"
+  
+  # Health check interval (seconds)
+  health_check_interval_sec: 10
+  
+  # Unhealthy threshold (consecutive failures)
+  unhealthy_threshold: 3
+  
+  # Ollama instances (for future multi-instance setup)
+  ollama_instances:
+    - host: "127.0.0.1"
+      port: 11434
+      weight: 100
+      max_concurrent: 4
+
+# -----------------------------------------------------------------------------
+# ALERT CONFIGURATION
+# -----------------------------------------------------------------------------
+alerts:
+  # Enable macOS notifications
+  macos_notifications: true
+  
+  # Enable terminal bell
+  terminal_bell: true
+  
+  # Alert cooldown (seconds) - prevent alert spam
+  cooldown_sec: 60
+  
+  # Alert levels (in order of severity)
+  levels:
+    info:
+      enabled: true
+      sound: false
+      
+    warning:
+      enabled: true
+      sound: true
+      
+    critical:
+      enabled: true
+      sound: true
+      notification_title: "⚠️ SOVEREIGN ALERT"
+
+# -----------------------------------------------------------------------------
+# VERSION & METADATA
+# -----------------------------------------------------------------------------
+version: "2.0.0"
+last_updated: "2025-12-29T15:25:00-06:00"
+author: "Lord Protocol"

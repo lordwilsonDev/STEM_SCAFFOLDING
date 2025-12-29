@@ -1,0 +1,116 @@
+{
+    "folders": [
+        {
+            "name": "🏠 Root",
+            "path": "."
+        },
+        {
+            "name": "🛡️ Guardian Protocol",
+            "path": "GUARDIAN_PROTOCOL"
+        },
+        {
+            "name": "🧩 VSCode Extension",
+            "path": "guardian-vscode"
+        },
+        {
+            "name": "🐍 Python Swarm",
+            "path": "swarm_orchestrator"
+        },
+        {
+            "name": "🦀 Rust Governor",
+            "path": "rust_governor"
+        },
+        {
+            "name": "🔧 SGE",
+            "path": "sge"
+        },
+        {
+            "name": "📦 External",
+            "path": "external"
+        }
+    ],
+    "settings": {
+        "workbench.colorTheme": "One Dark Pro",
+        "editor.fontSize": 14,
+        "editor.fontFamily": "'SF Mono', 'JetBrains Mono', monospace",
+        "editor.formatOnSave": true,
+        "editor.minimap.enabled": true,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": "active",
+        "files.associations": {
+            "*.sensor": "sensor",
+            "*.vibration": "sensor"
+        },
+        "rust-analyzer.cargo.target": "aarch64-apple-darwin",
+        "rust-analyzer.check.command": "clippy",
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.analysis.typeCheckingMode": "basic",
+        "guardian.serverUrl": "http://127.0.0.1:8080",
+        "guardian.vjepaUrl": "http://127.0.0.1:8765",
+        "guardian.maxDeltaHz": 10,
+        "guardian.confidenceThreshold": 0.85,
+        "guardian.autoStart": false,
+        "guardian.pollingInterval": 100,
+        "terminal.integrated.env.osx": {
+            "REDIS_URL": "redis://127.0.0.1/",
+            "VJEPA_URL": "http://127.0.0.1:8765/vjepa",
+            "RUST_LOG": "guardian=debug"
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "rust-lang.rust-analyzer",
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "vadimcn.vscode-lldb",
+            "tamasfe.even-better-toml",
+            "redhat.vscode-yaml",
+            "esbenp.prettier-vscode",
+            "zhuangtongfa.material-theme"
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "🚀 Start All Services",
+                "type": "shell",
+                "command": "cd GUARDIAN_PROTOCOL && ./infrastructure/guardian-service.sh start",
+                "problemMatcher": []
+            },
+            {
+                "label": "🛑 Stop All Services",
+                "type": "shell",
+                "command": "cd GUARDIAN_PROTOCOL && ./infrastructure/guardian-service.sh stop",
+                "problemMatcher": []
+            },
+            {
+                "label": "📊 Service Status",
+                "type": "shell",
+                "command": "cd GUARDIAN_PROTOCOL && ./infrastructure/guardian-service.sh status",
+                "problemMatcher": []
+            },
+            {
+                "label": "🔨 Build Guardian (Rust)",
+                "type": "shell",
+                "command": "cd GUARDIAN_PROTOCOL/deployment && cargo build --release",
+                "group": "build",
+                "problemMatcher": "$rustc"
+            },
+            {
+                "label": "🧪 Run Benchmarks",
+                "type": "shell",
+                "command": "GUARDIAN_PROTOCOL/deployment/target/release/guardian-bench",
+                "problemMatcher": []
+            },
+            {
+                "label": "🧩 Build VSCode Extension",
+                "type": "npm",
+                "path": "guardian-vscode",
+                "script": "compile",
+                "group": "build",
+                "problemMatcher": "$tsc"
+            }
+        ]
+    }
+}

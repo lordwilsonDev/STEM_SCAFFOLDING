@@ -1,0 +1,153 @@
+# Oracle 127 - Action Whitelist
+# Defines which autonomous actions AFID can execute without human approval
+
+---
+# SAFE ACTIONS (Autonomous Execution Allowed)
+safe_actions:
+  # Notification & Logging
+  - notify
+  - log
+  - alert
+  - report
+  - metrics
+  
+  # Version Control (Read-Only)
+  - git_status
+  - git_diff
+  - git_log
+  - git_show
+  
+  # Version Control (Safe Writes)
+  - git_commit  # Commits are reversible
+  - git_stash   # Saves work
+  
+  # System Monitoring
+  - check_thermal
+  - check_memory
+  - check_cpu
+  - check_disk
+  - check_battery
+  
+  # UI Fidelity Control
+  - reduce_fidelity
+  - increase_fidelity
+  - toggle_physics
+  - set_frame_rate
+  
+  # Inference Control
+  - pause_inference
+  - resume_inference
+  - throttle_swarm
+  - adjust_worker_count
+  
+  # Code Analysis (Read-Only)
+  - scan_codebase
+  - analyze_dependencies
+  - lint_check
+  - type_check
+  
+  # Hot-Reload (Reversible)
+  - hot_reload  # Can be undone by reload again
+  - inject_patch
+  
+  # Resource Management
+  - free_memory
+  - clear_cache
+  - compact_database
+  - rotate_logs
+
+---
+# HUMAN-APPROVAL-REQUIRED ACTIONS
+approval_required:
+  # Destructive Git Operations
+  - git_push
+  - git_force_push
+  - git_reset_hard
+  - git_clean
+  
+  # File System (Write)
+  - delete_file
+  - move_file
+  - create_file  # Except in designated temp dirs
+  
+  # Database Operations
+  - drop_table
+  - truncate_table
+  - delete_records
+  
+  # Process Control
+  - kill_process
+  - restart_system
+  - shutdown
+  
+  # Network Operations
+  - deploy
+  - publish
+  - api_post  # GET is OK, POST needs approval
+  
+  # System Configuration
+  - modify_config
+  - change_permissions
+  - install_dependency
+
+---
+# BLACKLISTED ACTIONS (Never Autonomous)
+blacklisted:
+  # Unrecoverable Destructive Commands
+  - rm_rf
+  - format
+  - wipe
+  - destroy
+  
+  # Financial/Payment
+  - purchase
+  - subscribe
+  - charge
+  
+  # Authentication
+  - change_password
+  - revoke_token
+  - delete_account
+  
+  # Production Deployment
+  - deploy_production
+  - release
+  - publish_live
+
+---
+# CONTEXT-SENSITIVE RULES
+context_rules:
+  # Git commit is safe ONLY if:
+  git_commit:
+    - must_have_message: true
+    - max_files_changed: 10
+    - forbidden_extensions: [".env", ".key", ".pem"]
+  
+  # Hot-reload is safe ONLY if:
+  hot_reload:
+    - target_environment: ["development", "staging"]
+    - not_allowed_in: ["production"]
+    - max_simultaneous_reloads: 3
+  
+  # Inference control is safe ONLY if:
+  throttle_swarm:
+    - min_workers: 1  # Never reduce to 0
+    - max_workers: 100
+  
+  # Fidelity control is safe ONLY if:
+  reduce_fidelity:
+    - thermal_threshold: 90  # Only when thermal > 90°C
+    - reversible: true  # Must be able to restore
+
+---
+# EMERGENCY OVERRIDES
+emergency:
+  # These actions can bypass normal rules in critical situations
+  critical_thermal_event:  # Thermal > 100°C
+    - allowed: [shutdown, reduce_fidelity, pause_inference]
+  
+  critical_memory_event:  # Available < 1GB
+    - allowed: [kill_process, free_memory, offload_models]
+  
+  critical_disk_event:  # Free space < 5GB
+    - allowed: [clear_cache, rotate_logs, delete_temp_files]

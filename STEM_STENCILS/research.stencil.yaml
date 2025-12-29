@@ -1,0 +1,26 @@
+dependencies:
+- mlflow
+- wandb
+- scipy
+- statsmodels
+environment:
+  LOG_EVERYTHING: 'true'
+  REPRODUCIBILITY_SEED: '42'
+  RESEARCH_MODE: 'true'
+files:
+  ablation_runner.py: '# Automated ablation studies'
+  experiment_tracker.py: '# MLflow/W&B integration'
+  hypothesis_tester.py: '# Statistical testing utilities'
+invocation:
+  command: stem generate --stencil research --name <system_name>
+  shorthand: research
+layers:
+  emphasis:
+  - Layer_07_Oracle
+  - Layer_11_Dreams
+  - Layer_10_Memory
+  suppress: []
+stencil:
+  description: Maximum observability for ML research and experimentation
+  id: research
+  name: Research-Inverted

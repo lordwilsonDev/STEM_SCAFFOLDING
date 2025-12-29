@@ -1,0 +1,208 @@
+# ==============================================================================
+# MoIE FORTRESS - XcodeGen Project Definition
+# ==============================================================================
+# Lord Protocol v1.0 - Deterministic Build Scaffolding
+#
+# This project.yml enforces:
+# 1. Hardware Optimization: Build ONLY for active architecture (M-series)
+# 2. Injection Anchors: Flags required for Hot Reload
+# 3. Security Boundaries: Allow unsigned dylibs in Debug only
+#
+# Run: xcodegen generate
+# ==============================================================================
+
+name: MoIE
+options:
+  bundleIdPrefix: com.sovereign.moie
+  createIntermediateGroups: true
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  groupSortPosition: top
+
+# ==============================================================================
+# GLOBAL SETTINGS
+# ==============================================================================
+settings:
+  base:
+    # Hardware Optimization: Build ONLY for M-series architecture
+    ONLY_ACTIVE_ARCH: YES
+    
+    # Code Signing
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""  # Set your team ID
+    
+    # Swift Settings
+    SWIFT_VERSION: "5.9"
+    SWIFT_STRICT_CONCURRENCY: complete
+    
+    # Injection Anchors: Essential for Hot Reload
+    OTHER_LDFLAGS:
+      - "-Xlinker"
+      - "-interposable"
+    OTHER_SWIFT_FLAGS:
+      - "-Xfrontend"
+      - "-serialize-debugging-options"
+    
+    # Allow unsigned dylibs (required for InjectionIII in Debug)
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    
+  configs:
+    Debug:
+      # Disable optimization for better debugging and injection
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      SWIFT_COMPILATION_MODE: singlefile
+      DEBUG_INFORMATION_FORMAT: "dwarf-with-dsym"
+      GCC_OPTIMIZATION_LEVEL: "0"
+      ENABLE_TESTABILITY: YES
+      
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_COMPILATION_MODE: wholemodule
+      DEBUG_INFORMATION_FORMAT: "dwarf-with-dsym"
+      ENABLE_TESTABILITY: NO
+
+# ==============================================================================
+# TARGETS
+# ==============================================================================
+targets:
+  
+  # ===========================================================================
+  # iOS APP
+  # ===========================================================================
+  MoIE-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App
+      - Sources/Core
+      - Sources/Features
+    resources:
+      - Resources
+    dependencies:
+      - package: Inject
+      - target: MoIE-Core
+    
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sovereign.moie.ios
+        INFOPLIST_FILE: Sources/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/App/MoIE.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        
+    scheme:
+      environmentVariables:
+        INJECTION_DETAIL: "0"
+        DYLD_INSERT_LIBRARIES: ""  # InjectionIII sets this
+      testTargets:
+        - MoIE-Tests
+  
+  # ===========================================================================
+  # MACOS APP
+  # ===========================================================================
+  MoIE-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/App
+      - Sources/Core
+      - Sources/Features
+    resources:
+      - Resources
+    dependencies:
+      - package: Inject
+      - target: MoIE-Core
+    
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sovereign.moie.macos
+        INFOPLIST_FILE: Sources/App/Info-macOS.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/App/MoIE-macOS.entitlements
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        
+    scheme:
+      environmentVariables:
+        INJECTION_DETAIL: "0"
+  
+  # ===========================================================================
+  # CORE FRAMEWORK
+  # ===========================================================================
+  MoIE-Core:
+    type: framework
+    platform: [iOS, macOS]
+    sources:
+      - Sources/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sovereign.moie.core
+        SKIP_INSTALL: YES
+  
+  # ===========================================================================
+  # TESTS
+  # ===========================================================================
+  MoIE-Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: MoIE-iOS
+    settings:
+      base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MoIE-iOS.app/MoIE-iOS"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+# ==============================================================================
+# PACKAGES
+# ==============================================================================
+packages:
+  Inject:
+    url: https://github.com/krzysztofzablocki/Inject
+    from: "1.5.0"
+
+# ==============================================================================
+# SCHEMES
+# ==============================================================================
+schemes:
+  MoIE-iOS:
+    build:
+      targets:
+        MoIE-iOS: all
+    run:
+      config: Debug
+      environmentVariables:
+        - variable: INJECTION_DETAIL
+          value: "0"
+          isEnabled: true
+    test:
+      config: Debug
+      targets:
+        - MoIE-Tests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+      
+  MoIE-macOS:
+    build:
+      targets:
+        MoIE-macOS: all
+    run:
+      config: Debug
+      environmentVariables:
+        - variable: INJECTION_DETAIL
+          value: "0"
+          isEnabled: true
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

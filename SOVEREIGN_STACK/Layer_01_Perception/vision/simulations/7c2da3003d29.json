@@ -1,0 +1,27 @@
+{
+  "prompt": "Button press with ripple animation",
+  "frames": 96,
+  "storyboard": [
+    {
+      "frame": 0,
+      "description": "Initial state: ['Button', 'press', 'with']"
+    },
+    {
+      "frame": 24,
+      "description": "Transition begins"
+    },
+    {
+      "frame": 48,
+      "description": "Midpoint of animation"
+    },
+    {
+      "frame": 72,
+      "description": "Transition completing"
+    },
+    {
+      "frame": 96,
+      "description": "Final state reached"
+    }
+  ],
+  "fallback": true
+}

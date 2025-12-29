@@ -1,0 +1,131 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Sensor Data",
+    "scopeName": "source.sensor",
+    "patterns": [
+        {
+            "include": "#value"
+        }
+    ],
+    "repository": {
+        "value": {
+            "patterns": [
+                {
+                    "include": "#constant"
+                },
+                {
+                    "include": "#number"
+                },
+                {
+                    "include": "#string"
+                },
+                {
+                    "include": "#array"
+                },
+                {
+                    "include": "#object"
+                }
+            ]
+        },
+        "constant": {
+            "match": "\\b(true|false|null)\\b",
+            "name": "constant.language.sensor"
+        },
+        "number": {
+            "match": "-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?",
+            "name": "constant.numeric.sensor"
+        },
+        "string": {
+            "begin": "\"",
+            "end": "\"",
+            "name": "string.quoted.double.sensor",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.sensor",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "array": {
+            "begin": "\\[",
+            "beginCaptures": {
+                "0": {
+                    "name": "punctuation.definition.array.begin.sensor"
+                }
+            },
+            "end": "\\]",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.array.end.sensor"
+                }
+            },
+            "name": "meta.structure.array.sensor",
+            "patterns": [
+                {
+                    "include": "#value"
+                },
+                {
+                    "match": ",",
+                    "name": "punctuation.separator.array.sensor"
+                }
+            ]
+        },
+        "object": {
+            "begin": "\\{",
+            "beginCaptures": {
+                "0": {
+                    "name": "punctuation.definition.dictionary.begin.sensor"
+                }
+            },
+            "end": "\\}",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.dictionary.end.sensor"
+                }
+            },
+            "name": "meta.structure.dictionary.sensor",
+            "patterns": [
+                {
+                    "begin": "\"(frequency_hz|amplitude|temperature_c|timestamp|sensor_id|confidence|event_type)\"",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "support.type.property-name.sensor"
+                        }
+                    },
+                    "end": "(?=,|\\})",
+                    "patterns": [
+                        {
+                            "match": ":",
+                            "name": "punctuation.separator.dictionary.key-value.sensor"
+                        },
+                        {
+                            "include": "#value"
+                        }
+                    ]
+                },
+                {
+                    "begin": "\"([^\"]+)\"",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.tag.sensor"
+                        }
+                    },
+                    "end": "(?=,|\\})",
+                    "patterns": [
+                        {
+                            "match": ":",
+                            "name": "punctuation.separator.dictionary.key-value.sensor"
+                        },
+                        {
+                            "include": "#value"
+                        }
+                    ]
+                },
+                {
+                    "match": ",",
+                    "name": "punctuation.separator.dictionary.pair.sensor"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,15 @@
+# Sovereign Command Center - Requirements
+# Lord Protocol v2.0
+
+# Core async
+aiohttp>=3.9.0
+asyncio>=3.4.3
+
+# Redis
+redis>=5.0.0
+
+# YAML config
+pyyaml>=6.0
+
+# Optional but recommended
+uvloop>=0.19.0  # Faster event loop (Apple Silicon compatible)

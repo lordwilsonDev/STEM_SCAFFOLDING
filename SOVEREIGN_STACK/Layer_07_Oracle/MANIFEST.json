@@ -1,0 +1,9 @@
+{
+    "layer": 07,
+    "name": "Oracle",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["predictions", "belief_state", "knowledge", "prophecy"],
+    "dependencies": [],
+    "health": "unknown"
+}

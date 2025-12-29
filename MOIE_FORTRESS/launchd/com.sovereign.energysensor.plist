@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+================================================================================
+ENERGY SENSOR PROXY - LaunchDaemon (Root)
+================================================================================
+Lord Protocol v1.0
+
+This plist runs the thermal sensor proxy AS ROOT.
+It reads powermetrics (requires root) and writes to a shared file.
+
+INSTALL (requires sudo):
+    sudo cp com.sovereign.energysensor.plist /Library/LaunchDaemons/
+    sudo launchctl load /Library/LaunchDaemons/com.sovereign.energysensor.plist
+
+UNINSTALL:
+    sudo launchctl unload /Library/LaunchDaemons/com.sovereign.energysensor.plist
+    sudo rm /Library/LaunchDaemons/com.sovereign.energysensor.plist
+
+================================================================================
+-->
+<dict>
+    <!-- Unique identifier -->
+    <key>Label</key>
+    <string>com.sovereign.energysensor</string>
+    
+    <!-- Command to run -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/lordwilson/STEM_SCAFFOLDING/MOIE_FORTRESS/scripts/energy_sensor_proxy.sh</string>
+    </array>
+    
+    <!-- Start at boot -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <!-- Keep running -->
+    <key>KeepAlive</key>
+    <true/>
+    
+    <!-- Run as root (required for powermetrics) -->
+    <key>UserName</key>
+    <string>root</string>
+    
+    <!-- Working directory -->
+    <key>WorkingDirectory</key>
+    <string>/tmp</string>
+    
+    <!-- Log output -->
+    <key>StandardOutPath</key>
+    <string>/var/log/energy_sensor.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/energy_sensor_error.log</string>
+    
+    <!-- Low priority -->
+    <key>ProcessType</key>
+    <string>Background</string>
+    
+    <key>Nice</key>
+    <integer>15</integer>
+</dict>
+</plist>

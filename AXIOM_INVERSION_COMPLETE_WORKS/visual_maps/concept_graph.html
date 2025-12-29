@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Graph - Axiom Inversion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a1a;
+            color: #f0f0ff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #00d4ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .graph {
+            position: relative;
+            width: 100%;
+            height: 800px;
+            background: radial-gradient(ellipse at center, #1a1a3a, #0a0a1a);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .node {
+            position: absolute;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .node:hover {
+            transform: scale(1.1);
+            z-index: 20;
+        }
+
+        .core {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+
+        .axiom {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .framework {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .implementation {
+            background: linear-gradient(135deg, #10b981, #22c55e);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .layer {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        line {
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 2;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .description {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        #nodeInfo {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #9ca3af;
+        }
+
+        #nodeTitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #f0f0ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧠 Axiom Inversion - Concept Graph</h1>
+
+        <div class="graph" id="graph">
+            <svg id="connections"></svg>
+
+            <!-- Core -->
+            <div class="node core" style="left: 45%; top: 45%;"
+                data-info="The Master Concept: Values become architecture, not afterthought. AI embodies goodness rather than following goodness rules.">
+                🔄 Axiom<br>Inversion
+            </div>
+
+            <!-- Axioms -->
+            <div class="node axiom" style="left: 20%; top: 20%;"
+                data-info="Connection, care, empathy. Computational form: Maximizing mutual information between entities.">
+                ❤️ Love
+            </div>
+            <div class="node axiom" style="left: 70%; top: 20%;"
+                data-info="Generativity, creation, growth without depletion. Computational form: Positive-sum optimization.">
+                ∞ Abundance
+            </div>
+            <div class="node axiom" style="left: 20%; top: 70%;"
+                data-info="Protection, stability, harm prevention. Computational form: Bounded exploration, reversibility.">
+                🛡️ Safety
+            </div>
+            <div class="node axiom" style="left: 70%; top: 70%;"
+                data-info="Learning, improvement, evolution. Computational form: Gradient ascent with safety constraints.">
+                🌱 Growth
+            </div>
+
+            <!-- Frameworks -->
+            <div class="node framework" style="left: 5%; top: 45%;"
+                data-info="Recursive IntroSpection Engine. Multi-turn feedback loops where agents modify their own internal logic.">
+                🔁 RISE<br>Protocol
+            </div>
+            <div class="node framework" style="left: 85%; top: 45%;"
+                data-info="Mixture of Inversion Experts. Redefining alignment as a compression challenge.">
+                🏰 MoIE<br>Framework
+            </div>
+            <div class="node framework" style="left: 45%; top: 5%;"
+                data-info="Solving specification gaming through Information Foraging as a survival signal.">
+                ∞ Gödel<br>Agent
+            </div>
+            <div class="node framework" style="left: 45%; top: 85%;"
+                data-info="Mapping consciousness research to computational protocols. Theta states as loading bays.">
+                🌌 Cannon<br>Protocol
+            </div>
+
+            <!-- Implementation -->
+            <div class="node implementation" style="left: 30%; top: 35%;"
+                data-info="Energy management, model orchestration, and system protection.">
+                ⚡ MoIE<br>Fortress
+            </div>
+            <div class="node implementation" style="left: 60%; top: 35%;"
+                data-info="Real-time monitoring, telemetry aggregation, and system health.">
+                📊 Command<br>Center
+            </div>
+            <div class="node implementation" style="left: 30%; top: 55%;"
+                data-info="Local model fine-tuning with LoRA on Apple Silicon.">
+                🧪 Training<br>Lab
+            </div>
+            <div class="node implementation" style="left: 60%; top: 55%;"
+                data-info="Intelligent process protection, auto-recovery, and health monitoring.">
+                🔧 Guardian<br>System
+            </div>
+
+            <!-- Layers -->
+            <div class="node layer" style="left: 10%; top: 10%;"
+                data-info="The 12-layer architecture from Perception to Sovereignty.">
+                📚 12-Layer<br>Stack
+            </div>
+            <div class="node layer" style="left: 80%; top: 10%;"
+                data-info="Execution traces, ZKPs, control functions, audit trails.">
+                🔐 Evidence<br>Layers
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #a855f7, #ec4899);"></div>
+                <span>Core Concept</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></div>
+                <span>Axioms</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);"></div>
+                <span>Frameworks</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #10b981, #22c55e);"></div>
+                <span>Implementations</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);"></div>
+                <span>Architecture</span>
+            </div>
+        </div>
+
+        <div class="description">
+            <div id="nodeTitle">Hover over a node to learn more</div>
+            <div id="nodeInfo">Each node represents a key concept in the Axiom Inversion framework. Together, they form
+                a complete system for creating sovereign, verifiable, and aligned AI.</div>
+        </div>
+    </div>
+
+    <script>
+        // Draw connections
+        const connections = [
+            // Core to axioms
+            ['45%,45%', '20%,20%'],
+            ['45%,45%', '70%,20%'],
+            ['45%,45%', '20%,70%'],
+            ['45%,45%', '70%,70%'],
+            // Core to frameworks
+            ['45%,45%', '5%,45%'],
+            ['45%,45%', '85%,45%'],
+            ['45%,45%', '45%,5%'],
+            ['45%,45%', '45%,85%'],
+            // Implementations
+            ['45%,45%', '30%,35%'],
+            ['45%,45%', '60%,35%'],
+            ['45%,45%', '30%,55%'],
+            ['45%,45%', '60%,55%'],
+            // Axioms to related
+            ['20%,20%', '10%,10%'],
+            ['70%,20%', '80%,10%'],
+        ];
+
+        const svg = document.getElementById('connections');
+        const graph = document.getElementById('graph');
+
+        connections.forEach(([from, to]) => {
+            const [x1, y1] = from.split(',').map(p => parseFloat(p));
+            const [x2, y2] = to.split(',').map(p => parseFloat(p));
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1 + '%');
+            line.setAttribute('y1', y1 + '%');
+            line.setAttribute('x2', x2 + '%');
+            line.setAttribute('y2', y2 + '%');
+            svg.appendChild(line);
+        });
+
+        // Hover info
+        document.querySelectorAll('.node').forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                document.getElementById('nodeTitle').textContent = node.textContent.trim();
+                document.getElementById('nodeInfo').textContent = node.dataset.info;
+            });
+        });
+    </script>
+</body>
+
+</html>

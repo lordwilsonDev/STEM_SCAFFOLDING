@@ -1,0 +1,1 @@
+{"rustc":12211934750107851607,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[6107333074128989259,"build_script_build",false,53638235875537292]],"local":[{"RerunIfChanged":{"output":"release/build/zmij-c7742036fc1518f6/output","paths":["build.rs"]}}],"rustflags":[],"config":0,"compile_kind":0}

@@ -1,0 +1,5 @@
+pyyaml
+python-dotenv
+cryptography
+pyotp
+argon2-cffi

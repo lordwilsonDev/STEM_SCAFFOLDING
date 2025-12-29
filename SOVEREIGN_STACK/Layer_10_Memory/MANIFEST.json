@@ -1,0 +1,9 @@
+{
+    "layer": 10,
+    "name": "Memory",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["episodic", "semantic", "procedural", "retrieval"],
+    "dependencies": [],
+    "health": "unknown"
+}

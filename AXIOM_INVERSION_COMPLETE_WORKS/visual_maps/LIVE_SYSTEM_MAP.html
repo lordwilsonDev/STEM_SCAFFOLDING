@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM MAP - Everything Running</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #050510;
+            color: #e0e0ff;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #00d4ff, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8888bb;
+            margin-bottom: 3rem;
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .category {
+            grid-column: span 4;
+            padding: 1rem 0;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.3);
+            margin: 1rem 0;
+        }
+
+        .category-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #a855f7;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .service:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-3px);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-icon {
+            font-size: 1.5rem;
+        }
+
+        .service-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .service-port {
+            font-size: 0.75rem;
+            color: #00d4ff;
+            margin-left: auto;
+        }
+
+        .service-desc {
+            font-size: 0.8rem;
+            color: #8888bb;
+            margin-bottom: 0.75rem;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .status-running {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-ready {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-running .status-indicator {
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .status-ready .status-indicator {
+            background: #3b82f6;
+            box-shadow: 0 0 10px #3b82f6;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .wide {
+            grid-column: span 2;
+        }
+
+        .stats-bar {
+            grid-column: span 4;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.05), rgba(168, 85, 247, 0.05), rgba(236, 72, 153, 0.05));
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #8888bb;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .connections {
+            grid-column: span 4;
+            text-align: center;
+            padding: 2rem;
+            color: #8888bb;
+            font-size: 0.9rem;
+        }
+
+        .conn-line {
+            display: inline-block;
+            background: linear-gradient(90deg, #00d4ff, #a855f7);
+            height: 2px;
+            width: 100px;
+            margin: 0 1rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🏰 SOVEREIGN STACK - LIVE SYSTEM MAP</h1>
+    <p class="subtitle">Everything running on your M4 Mac right now</p>
+
+    <div class="map-container">
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Layers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">20+</div>
+                <div class="stat-label">Services</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Axioms</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">Potential</div>
+            </div>
+        </div>
+
+        <!-- CORE SERVICES -->
+        <div class="category">
+            <div class="category-title">⚡ CORE INFRASTRUCTURE</div>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🛡️</span>
+                <span class="service-name">Guardian Service</span>
+                <span class="service-port">:8080</span>
+            </div>
+            <p class="service-desc">VJEPA perception, constitutional AI, model orchestration</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🧠</span>
+                <span class="service-name">Ollama</span>
+                <span class="service-port">:11434</span>
+            </div>
+            <p class="service-desc">LLM inference, multiple models, hot-swap capable</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">📦</span>
+                <span class="service-name">Redis</span>
+                <span class="service-port">:6379</span>
+            </div>
+            <p class="service-desc">Telemetry persistence, pub/sub messaging</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🗄️</span>
+                <span class="service-name">PostgreSQL</span>
+                <span class="service-port">:5432</span>
+            </div>
+            <p class="service-desc">Persistent storage, memory layer</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <!-- MOIE FORTRESS -->
+        <div class="category">
+            <div class="category-title">🏰 MOIE FORTRESS</div>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">⚡</span>
+                <span class="service-name">Circuit Breaker</span>
+            </div>
+            <p class="service-desc">Memory/thermal monitoring, process hibernation</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🔬</span>
+                <span class="service-name">Immune System</span>
+            </div>
+            <p class="service-desc">Self-healing, zombie detection, error inversion</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🔥</span>
+                <span class="service-name">Model Hot-Swap</span>
+            </div>
+            <p class="service-desc">Dynamic model loading based on memory pressure</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🔧</span>
+                <span class="service-name">Auto-Recovery</span>
+            </div>
+            <p class="service-desc">Exponential backoff, service resurrection</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <!-- COMMAND CENTER -->
+        <div class="category">
+            <div class="category-title">📊 COMMAND CENTER</div>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">📡</span>
+                <span class="service-name">Telemetry Aggregator</span>
+                <span class="service-port">:8888</span>
+            </div>
+            <p class="service-desc">Real-time metrics, WebSocket streaming, HTTP API</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">💓</span>
+                <span class="service-name">Health Monitor</span>
+            </div>
+            <p class="service-desc">Unified heartbeat, service health tracking</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🚨</span>
+                <span class="service-name">Alert Engine</span>
+            </div>
+            <p class="service-desc">macOS notifications, cooldown management</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🔍</span>
+                <span class="service-name">Anomaly Detector</span>
+            </div>
+            <p class="service-desc">Statistical z-score analysis, pattern recognition</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <!-- INTELLIGENCE -->
+        <div class="category">
+            <div class="category-title">🧠 INTELLIGENCE LAYER</div>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🐝</span>
+                <span class="service-name">Swarm Intelligence</span>
+            </div>
+            <p class="service-desc">Collective learning, node coordination, knowledge base</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">⚖️</span>
+                <span class="service-name">Load Balancer</span>
+            </div>
+            <p class="service-desc">Adaptive strategy, multi-instance ready</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">📈</span>
+                <span class="service-name">Resource Optimizer</span>
+            </div>
+            <p class="service-desc">Process deprioritization, sovereign protection</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">📊</span>
+                <span class="service-name">Performance Profiler</span>
+            </div>
+            <p class="service-desc">Baseline detection, live profiling</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <!-- INTEGRATION -->
+        <div class="category">
+            <div class="category-title">🔗 INTEGRATION</div>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🌉</span>
+                <span class="service-name">Axiom Bridge</span>
+                <span class="service-port">:8005</span>
+            </div>
+            <p class="service-desc">HTTP API, Shortcuts integration, command execution</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🏠</span>
+                <span class="service-name">Homarr</span>
+                <span class="service-port">:7575</span>
+            </div>
+            <p class="service-desc">Dashboard, service tiles, Docker container</p>
+            <span class="status status-running"><span class="status-indicator"></span>RUNNING</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🔌</span>
+                <span class="service-name">Integration Hub</span>
+            </div>
+            <p class="service-desc">Webhooks, macOS Shortcuts, event handling</p>
+            <span class="status status-ready"><span class="status-indicator"></span>READY</span>
+        </div>
+
+        <div class="service">
+            <div class="service-header">
+                <span class="service-icon">🚪</span>
+                <span class="service-name">API Gateway</span>
+                <span class="service-port">:9000</span>
+            </div>
+            <p class="service-desc">Unified routing, request proxying</p>
+            <span class="status status-ready"><span class="status-indicator"></span>READY</span>
+        </div>
+
+        <!-- TRAINING -->
+        <div class="category">
+            <div class="category-title">🧪 TRAINING LAB</div>
+        </div>
+
+        <div class="service wide">
+            <div class="service-header">
+                <span class="service-icon">🔬</span>
+                <span class="service-name">MLX-LM Training Lab</span>
+            </div>
+            <p class="service-desc">LoRA fine-tuning on Apple Silicon, dataset management, Ollama export</p>
+            <span class="status status-ready"><span class="status-indicator"></span>READY</span>
+        </div>
+
+        <div class="service wide">
+            <div class="service-header">
+                <span class="service-icon">💥</span>
+                <span class="service-name">Chaos Engineer</span>
+            </div>
+            <p class="service-desc">Controlled chaos testing, resilience validation</p>
+            <span class="status status-ready"><span class="status-indicator"></span>READY</span>
+        </div>
+
+        <div class="connections">
+            <span class="conn-line"></span>
+            All services connected via Redis pub/sub and HTTP mesh
+            <span class="conn-line"></span>
+        </div>
+    </div>
+</body>
+
+</html>

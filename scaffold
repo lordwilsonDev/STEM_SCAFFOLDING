@@ -1,0 +1,17 @@
+#!/bin/bash
+# Scaffold wrapper - automatically uses venv Python
+# Usage: ./scaffold "Build todo app with Siri"
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+VENV_PYTHON="$SCRIPT_DIR/.venv/bin/python"
+
+if [ ! -f "$VENV_PYTHON" ]; then
+    echo "❌ Virtual environment not found!"
+    echo "Run: python3 -m venv .venv"
+    echo "Then: source .venv/bin/activate"
+    echo "Then: pip install -r requirements.txt"
+    exit 1
+fi
+
+# Run scaffold.py with venv Python
+exec "$VENV_PYTHON" "$SCRIPT_DIR/scaffold.py" "$@"

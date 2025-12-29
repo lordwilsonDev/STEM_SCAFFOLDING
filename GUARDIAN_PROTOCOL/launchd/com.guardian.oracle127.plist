@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.guardian.oracle127</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/lordwilson/STEM_SCAFFOLDING/GUARDIAN_PROTOCOL/deployment/target/release/oracle127</string>
+        <string>--daemon</string>
+    </array>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>MAX_DELTA_HZ</key>
+        <string>10</string>
+        <key>RUST_LOG</key>
+        <string>oracle127=info</string>
+    </dict>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <true/>
+    
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    
+    <key>StandardOutPath</key>
+    <string>/tmp/oracle127.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/tmp/oracle127.error.log</string>
+    
+    <key>Comment</key>
+    <string>Oracle127 Safety Enforcement - MAX_DELTA_HZ ±10</string>
+</dict>
+</plist>

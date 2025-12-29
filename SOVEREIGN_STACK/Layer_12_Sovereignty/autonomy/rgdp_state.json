@@ -1,0 +1,538 @@
+{
+  "goals": [
+    {
+      "id": "1f87a22bdf9b",
+      "description": "Reduce entropy in environment.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/jinja2/environment.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002529",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "93212be2bb94",
+      "description": "Reduce entropy in nodes.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/jinja2/nodes.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "unfinished_work",
+          "under_documented",
+          "potential_duplicates"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002547",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "29be2e5a9792",
+      "description": "Reduce entropy in filters.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/jinja2/filters.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002553",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "72ea14e663a9",
+      "description": "Reduce entropy in console.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/rich/console.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002557",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "e0b0d697ba92",
+      "description": "Reduce entropy in types.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pydantic/types.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002561",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "b43dafe04a94",
+      "description": "Reduce entropy in json_schema.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pydantic/json_schema.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "unfinished_work",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002566",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "54a86982c0d2",
+      "description": "Reduce entropy in validators.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pydantic/v1/validators.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002569",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "a0e8e84dca75",
+      "description": "Reduce entropy in _generate_schema.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pydantic/_internal/_generate_schema.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "unfinished_work",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002573",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "5565d5c00d54",
+      "description": "Reduce entropy in console.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pip/_vendor/rich/console.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "under_documented",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002577",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "bd4d6396b5cf",
+      "description": "Reduce entropy in __init__.py",
+      "goal_type": "cleanup",
+      "priority": 2,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "file": "/Users/lordwilson/STEM_SCAFFOLDING/.venv/lib/python3.14/site-packages/pip/_vendor/pkg_resources/__init__.py",
+        "entropy": 0.7,
+        "indicators": [
+          "excessive_length",
+          "deep_nesting",
+          "unfinished_work",
+          "potential_duplicates",
+          "complex_error_handling"
+        ]
+      },
+      "discovered_at": "2025-12-29T03:40:26.002580",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "aebeb7e82aa4",
+      "description": "Learn about anti-patterns in code domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "code",
+        "topic": "anti-patterns"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002658",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "4c3e8e0e1c98",
+      "description": "Learn about architectures in code domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "code",
+        "topic": "architectures"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002665",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "7caf3b9138c6",
+      "description": "Learn about patterns in code domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "code",
+        "topic": "patterns"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002667",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "87d4b9745ffa",
+      "description": "Learn about optimizations in code domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "code",
+        "topic": "optimizations"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002662",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "0b40f3389cc0",
+      "description": "Learn about layers in architecture domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "architecture",
+        "topic": "layers"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002678",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "8681ac2a98a7",
+      "description": "Learn about protocols in architecture domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "architecture",
+        "topic": "protocols"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002671",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "b3b75e803a07",
+      "description": "Learn about interfaces in architecture domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "architecture",
+        "topic": "interfaces"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002676",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "3be7b260ce24",
+      "description": "Learn about dependencies in architecture domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "architecture",
+        "topic": "dependencies"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002673",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "862b008fc14b",
+      "description": "Learn about transforms in patterns domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "patterns",
+        "topic": "transforms"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002681",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "1bc2f5ee3b85",
+      "description": "Learn about axioms in patterns domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "patterns",
+        "topic": "axioms"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002684",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "7421430c477e",
+      "description": "Learn about inversions in patterns domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "patterns",
+        "topic": "inversions"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002686",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "c512a649c483",
+      "description": "Learn about compositions in patterns domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "patterns",
+        "topic": "compositions"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002682",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "c7d9bf573735",
+      "description": "Learn about causes in failures domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "failures",
+        "topic": "causes"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002688",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "252b431de9b7",
+      "description": "Learn about preventions in failures domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "failures",
+        "topic": "preventions"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002692",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "76f5fac01316",
+      "description": "Learn about indicators in failures domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "failures",
+        "topic": "indicators"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002694",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "6d9f0a2e66da",
+      "description": "Learn about recoveries in failures domain",
+      "goal_type": "learning",
+      "priority": 4,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "domain": "failures",
+        "topic": "recoveries"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002690",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "09de90ff332d",
+      "description": "Optimize memory usage in ML inference",
+      "goal_type": "optimization",
+      "priority": 3,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "target": "memory"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002712",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "ee2defac70b7",
+      "description": "Reduce application startup time",
+      "goal_type": "optimization",
+      "priority": 3,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "target": "startup"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002716",
+      "completed_at": null,
+      "execution_result": null
+    },
+    {
+      "id": "da00d7393130",
+      "description": "Improve incremental build performance",
+      "goal_type": "optimization",
+      "priority": 3,
+      "status": "discovered",
+      "parent_id": null,
+      "sub_goals": [],
+      "context": {
+        "target": "compilation"
+      },
+      "discovered_at": "2025-12-29T03:40:26.002719",
+      "completed_at": null,
+      "execution_result": null
+    }
+  ],
+  "last_discovery": "2025-12-29T03:40:26.003521",
+  "total_goals": 29,
+  "completed": 0
+}

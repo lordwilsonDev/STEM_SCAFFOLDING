@@ -1,0 +1,337 @@
+{
+  "total": 47,
+  "passed": 44,
+  "failed": 3,
+  "coverage": 0.9361702127659575,
+  "results": [
+    {
+      "id": "FP-1",
+      "name": "YAML Syntax Corruption",
+      "passed": true,
+      "mitigation": "Pre-commit YAML linting",
+      "error": null
+    },
+    {
+      "id": "FP-2",
+      "name": "Circular Target Dependencies",
+      "passed": false,
+      "mitigation": "Dependency analysis",
+      "error": "'NoneType' object is not iterable"
+    },
+    {
+      "id": "FP-3",
+      "name": "SPM Package Resolution Failure",
+      "passed": true,
+      "mitigation": "Exact version pinning",
+      "error": null
+    },
+    {
+      "id": "FP-4",
+      "name": "Build Configuration Mismatch",
+      "passed": true,
+      "mitigation": "Config-specific flags",
+      "error": null
+    },
+    {
+      "id": "FP-5",
+      "name": "Code Signing Automation Failure",
+      "passed": true,
+      "mitigation": "Manual signing in CI",
+      "error": null
+    },
+    {
+      "id": "FP-6",
+      "name": "Info.plist Generation Errors",
+      "passed": false,
+      "mitigation": "Required key validation",
+      "error": "Target 'CoreServices' missing required key: CFBundleIdentifier"
+    },
+    {
+      "id": "FP-7",
+      "name": "Asset Catalog Path Resolution",
+      "passed": true,
+      "mitigation": "Absolute path validation",
+      "error": null
+    },
+    {
+      "id": "FP-8",
+      "name": "Generated Xcode Project Drift",
+      "passed": false,
+      "mitigation": "Pre-commit regeneration",
+      "error": "No .xcodeproj found (run xcodegen)"
+    },
+    {
+      "id": "FP-9",
+      "name": "Build Number Collision",
+      "passed": true,
+      "mitigation": "CI-driven build numbers",
+      "error": null
+    },
+    {
+      "id": "FP-10",
+      "name": "Scheme Configuration Missing",
+      "passed": true,
+      "mitigation": "Explicit scheme defs",
+      "error": null
+    },
+    {
+      "id": "FP-11",
+      "name": "Build Settings Inheritance Chaos",
+      "passed": true,
+      "mitigation": "Flattened settings",
+      "error": null
+    },
+    {
+      "id": "FP-12",
+      "name": "Script Phase Execution Order",
+      "passed": true,
+      "mitigation": "Explicit dependencies",
+      "error": null
+    },
+    {
+      "id": "FP-13",
+      "name": "Compilation Database Poisoning",
+      "passed": true,
+      "mitigation": "Fresh derived data",
+      "error": null
+    },
+    {
+      "id": "FP-14",
+      "name": "Swift Compiler Version Skew",
+      "passed": true,
+      "mitigation": "Version checks",
+      "error": null
+    },
+    {
+      "id": "FP-15",
+      "name": "Linker Flag Conflicts",
+      "passed": true,
+      "mitigation": "Conditional flags",
+      "error": null
+    },
+    {
+      "id": "FP-16",
+      "name": "Framework Search Path Fragmentation",
+      "passed": true,
+      "mitigation": "Explicit paths",
+      "error": null
+    },
+    {
+      "id": "FP-17",
+      "name": "Build Parallelization Races",
+      "passed": true,
+      "mitigation": "Controlled parallel",
+      "error": null
+    },
+    {
+      "id": "FP-18",
+      "name": "Binary Size Explosion",
+      "passed": true,
+      "mitigation": "Symbol stripping",
+      "error": null
+    },
+    {
+      "id": "FP-19",
+      "name": "Hot Reload Race Condition",
+      "passed": true,
+      "mitigation": "Transaction boundaries",
+      "error": null
+    },
+    {
+      "id": "FP-20",
+      "name": "Injection Container Poisoning",
+      "passed": true,
+      "mitigation": "Test isolation",
+      "error": null
+    },
+    {
+      "id": "FP-21",
+      "name": "Circular Dependency Deadlock",
+      "passed": true,
+      "mitigation": "Graph analysis",
+      "error": null
+    },
+    {
+      "id": "FP-22",
+      "name": "Injection Scope Mismatch",
+      "passed": true,
+      "mitigation": "Explicit scopes",
+      "error": null
+    },
+    {
+      "id": "FP-23",
+      "name": "Missing Dependency Registration",
+      "passed": true,
+      "mitigation": "Startup audit",
+      "error": null
+    },
+    {
+      "id": "FP-24",
+      "name": "Dependency Resolution Performance",
+      "passed": true,
+      "mitigation": "Lazy resolution",
+      "error": null
+    },
+    {
+      "id": "FP-25",
+      "name": "Inject Library Version Incompatibility",
+      "passed": true,
+      "mitigation": "Exact version",
+      "error": null
+    },
+    {
+      "id": "FP-26",
+      "name": "Hot Reload File Watcher Failure",
+      "passed": true,
+      "mitigation": "Polling fallback",
+      "error": null
+    },
+    {
+      "id": "FP-27",
+      "name": "Inject Build Flag Leakage",
+      "passed": true,
+      "mitigation": "Debug-only flags",
+      "error": null
+    },
+    {
+      "id": "FP-28",
+      "name": "State Mutation Outside Main Thread",
+      "passed": true,
+      "mitigation": "@MainActor on VMs",
+      "error": null
+    },
+    {
+      "id": "FP-29",
+      "name": "Infinite View Update Loop",
+      "passed": true,
+      "mitigation": "Update detection",
+      "error": null
+    },
+    {
+      "id": "FP-30",
+      "name": "Environment Object Missing",
+      "passed": true,
+      "mitigation": "Explicit injection",
+      "error": null
+    },
+    {
+      "id": "FP-31",
+      "name": "View Identity Confusion",
+      "passed": true,
+      "mitigation": "Explicit IDs",
+      "error": null
+    },
+    {
+      "id": "FP-32",
+      "name": "List Rendering Performance",
+      "passed": true,
+      "mitigation": "Adaptive rendering",
+      "error": null
+    },
+    {
+      "id": "FP-33",
+      "name": "Animation State Corruption",
+      "passed": true,
+      "mitigation": "Non-interruptible",
+      "error": null
+    },
+    {
+      "id": "FP-34",
+      "name": "Layout Priority Conflicts",
+      "passed": true,
+      "mitigation": "Priority hierarchy",
+      "error": null
+    },
+    {
+      "id": "FP-35",
+      "name": "GeometryReader Size Invalidation",
+      "passed": true,
+      "mitigation": "State isolation",
+      "error": null
+    },
+    {
+      "id": "FP-36",
+      "name": "API Key Exposure",
+      "passed": true,
+      "mitigation": "Keychain storage",
+      "error": null
+    },
+    {
+      "id": "FP-37",
+      "name": "Rate Limiting Cascade",
+      "passed": true,
+      "mitigation": "Request queue",
+      "error": null
+    },
+    {
+      "id": "FP-38",
+      "name": "Context Window Overflow",
+      "passed": true,
+      "mitigation": "Token limits",
+      "error": null
+    },
+    {
+      "id": "FP-39",
+      "name": "Network Timeout Silent Failure",
+      "passed": true,
+      "mitigation": "30s timeout",
+      "error": null
+    },
+    {
+      "id": "FP-40",
+      "name": "Response Parsing Failure",
+      "passed": true,
+      "mitigation": "Fallback parsers",
+      "error": null
+    },
+    {
+      "id": "FP-41",
+      "name": "Hallucinated Code Injection",
+      "passed": true,
+      "mitigation": "Pattern detection",
+      "error": null
+    },
+    {
+      "id": "FP-42",
+      "name": "Context Leakage Between Users",
+      "passed": true,
+      "mitigation": "Per-user context",
+      "error": null
+    },
+    {
+      "id": "FP-43",
+      "name": "Code Integration without Validation",
+      "passed": true,
+      "mitigation": "Syntax validation",
+      "error": null
+    },
+    {
+      "id": "FP-44",
+      "name": "UI Blocking on AI Response",
+      "passed": true,
+      "mitigation": "Task wrapping",
+      "error": null
+    },
+    {
+      "id": "FP-45",
+      "name": "Memory Leak in Combine Pipelines",
+      "passed": true,
+      "mitigation": "[weak self]",
+      "error": null
+    },
+    {
+      "id": "FP-46",
+      "name": "Race Condition in Async/Await",
+      "passed": true,
+      "mitigation": "Actor critical sections",
+      "error": null
+    },
+    {
+      "id": "FP-47",
+      "name": "TestFlight Build Distribution Failure",
+      "passed": true,
+      "mitigation": "Symbol upload",
+      "error": null
+    }
+  ]
+}

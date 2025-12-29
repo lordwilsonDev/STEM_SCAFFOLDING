@@ -1,0 +1,520 @@
+{
+    "name": "guardian-protocol",
+    "displayName": "Guardian Protocol - Sovereign Copilot",
+    "description": "AI-powered code completion & analysis using V-JEPA, MoIE, and Oracle127. 100% local - your code never leaves your machine.",
+    "version": "4.1.0",
+    "publisher": "lord-protocol",
+    "icon": "media/guardian-icon.png",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/lord-protocol/guardian"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Machine Learning",
+        "Programming Languages",
+        "Debuggers",
+        "Visualization",
+        "Other"
+    ],
+    "keywords": [
+        "copilot",
+        "ai",
+        "code-completion",
+        "v-jepa",
+        "sovereign",
+        "local-ai",
+        "axiom-inversion",
+        "moie"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": "limited",
+            "description": "AI features require workspace trust. Without trust, only basic status monitoring is available.",
+            "restrictedConfigurations": [
+                "guardian.autoStart",
+                "guardian.copilot.enabled"
+            ]
+        }
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "guardian.start",
+                "title": "Start Guardian Server",
+                "category": "Guardian",
+                "icon": "$(play)"
+            },
+            {
+                "command": "guardian.stop",
+                "title": "Stop Guardian Server",
+                "category": "Guardian",
+                "icon": "$(debug-stop)"
+            },
+            {
+                "command": "guardian.showDashboard",
+                "title": "Show V-JEPA Dashboard",
+                "category": "Guardian",
+                "icon": "$(dashboard)"
+            },
+            {
+                "command": "guardian.applyDamping",
+                "title": "Apply Manual Damping",
+                "category": "Guardian"
+            },
+            {
+                "command": "guardian.runBenchmark",
+                "title": "Run Performance Benchmark",
+                "category": "Guardian"
+            },
+            {
+                "command": "guardian.copilot.trigger",
+                "title": "Trigger Sovereign Copilot",
+                "category": "Guardian Copilot",
+                "icon": "$(sparkle)"
+            },
+            {
+                "command": "guardian.copilot.toggle",
+                "title": "Toggle Sovereign Copilot",
+                "category": "Guardian Copilot"
+            },
+            {
+                "command": "guardian.copilot.accept",
+                "title": "Accept Suggestion",
+                "category": "Guardian Copilot"
+            },
+            {
+                "command": "guardian.copilot.reject",
+                "title": "Reject Suggestion",
+                "category": "Guardian Copilot"
+            },
+            {
+                "command": "guardian.copilot.nextSuggestion",
+                "title": "Next Suggestion",
+                "category": "Guardian Copilot"
+            },
+            {
+                "command": "guardian.copilot.prevSuggestion",
+                "title": "Previous Suggestion",
+                "category": "Guardian Copilot"
+            },
+            {
+                "command": "guardian.analyze.file",
+                "title": "Analyze Current File",
+                "category": "Guardian Analysis",
+                "icon": "$(search)"
+            },
+            {
+                "command": "guardian.analyze.selection",
+                "title": "Analyze Selection",
+                "category": "Guardian Analysis"
+            },
+            {
+                "command": "guardian.analyze.workspace",
+                "title": "Analyze Entire Workspace",
+                "category": "Guardian Analysis"
+            },
+            {
+                "command": "guardian.axiom.invert",
+                "title": "Invert Axiom Pattern",
+                "category": "Guardian Axiom",
+                "icon": "$(sync)"
+            },
+            {
+                "command": "guardian.axiom.scaffold",
+                "title": "Scaffold from Axiom",
+                "category": "Guardian Axiom",
+                "icon": "$(new-file)"
+            },
+            {
+                "command": "guardian.axiom.explain",
+                "title": "Explain Pattern",
+                "category": "Guardian Axiom",
+                "icon": "$(book)"
+            },
+            {
+                "command": "guardian.quickFix",
+                "title": "Guardian Quick Fix",
+                "category": "Guardian"
+            },
+            {
+                "command": "guardian.refactor",
+                "title": "Refactor with MoIE",
+                "category": "Guardian",
+                "icon": "$(edit)"
+            },
+            {
+                "command": "guardian.generateTests",
+                "title": "Generate Tests",
+                "category": "Guardian",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "guardian.explainCode",
+                "title": "Explain Code with V-JEPA",
+                "category": "Guardian",
+                "icon": "$(info)"
+            },
+            {
+                "command": "guardian.optimizeCode",
+                "title": "Optimize Code",
+                "category": "Guardian",
+                "icon": "$(zap)"
+            },
+            {
+                "command": "guardian.chat.open",
+                "title": "Open Sovereign Chat",
+                "category": "Guardian Chat",
+                "icon": "$(comment-discussion)"
+            },
+            {
+                "command": "guardian.chat.ask",
+                "title": "Ask Sovereign Stack",
+                "category": "Guardian Chat"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "guardian.copilot.trigger",
+                "key": "ctrl+shift+space",
+                "mac": "cmd+shift+space",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "guardian.copilot.accept",
+                "key": "tab",
+                "when": "inlineSuggestionVisible && editorTextFocus"
+            },
+            {
+                "command": "guardian.copilot.reject",
+                "key": "escape",
+                "when": "inlineSuggestionVisible && editorTextFocus"
+            },
+            {
+                "command": "guardian.copilot.nextSuggestion",
+                "key": "alt+]",
+                "mac": "alt+]",
+                "when": "inlineSuggestionVisible && editorTextFocus"
+            },
+            {
+                "command": "guardian.copilot.prevSuggestion",
+                "key": "alt+[",
+                "mac": "alt+[",
+                "when": "inlineSuggestionVisible && editorTextFocus"
+            },
+            {
+                "command": "guardian.axiom.invert",
+                "key": "ctrl+shift+i",
+                "mac": "cmd+shift+i",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "guardian.explainCode",
+                "key": "ctrl+shift+e",
+                "mac": "cmd+shift+e",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "guardian.chat.ask",
+                "key": "ctrl+shift+g",
+                "mac": "cmd+shift+g"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "guardian",
+                    "title": "Guardian Protocol",
+                    "icon": "media/guardian-icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "guardian": [
+                {
+                    "type": "webview",
+                    "id": "guardian.dashboard",
+                    "name": "V-JEPA Dashboard"
+                },
+                {
+                    "id": "guardian.causalChain",
+                    "name": "Causal Chain"
+                },
+                {
+                    "id": "guardian.oracleVerdicts",
+                    "name": "Oracle Verdicts"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Guardian Protocol",
+            "properties": {
+                "guardian.serverUrl": {
+                    "type": "string",
+                    "default": "http://127.0.0.1:8080",
+                    "description": "Guardian Server URL"
+                },
+                "guardian.vjepaUrl": {
+                    "type": "string",
+                    "default": "http://127.0.0.1:8765",
+                    "description": "V-JEPA Bridge URL"
+                },
+                "guardian.moieUrl": {
+                    "type": "string",
+                    "default": "http://127.0.0.1:8200",
+                    "description": "MoIE Axiom Inverter URL"
+                },
+                "guardian.maxDeltaHz": {
+                    "type": "number",
+                    "default": 10,
+                    "description": "Maximum allowed frequency delta (Hz)"
+                },
+                "guardian.confidenceThreshold": {
+                    "type": "number",
+                    "default": 0.85,
+                    "description": "Minimum confidence for Blue (stable) status"
+                },
+                "guardian.autoStart": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Automatically start Guardian Server on activation",
+                    "scope": "machine"
+                },
+                "guardian.pollingInterval": {
+                    "type": "number",
+                    "default": 100,
+                    "description": "Dashboard polling interval (ms)"
+                },
+                "guardian.copilot.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable Sovereign Copilot inline completions",
+                    "scope": "machine"
+                },
+                "guardian.copilot.debounceMs": {
+                    "type": "number",
+                    "default": 100,
+                    "description": "Debounce delay for completion requests (ms)"
+                },
+                "guardian.copilot.maxCompletions": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Maximum number of completion suggestions"
+                },
+                "guardian.analysis.autoAnalyze": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically analyze files on save"
+                },
+                "guardian.analysis.showAxiomDecorations": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show axiom pattern decorations in editor"
+                },
+                "guardian.ollama.model": {
+                    "type": "string",
+                    "default": "vjepa-guardian",
+                    "description": "Ollama model to use for completions"
+                },
+                "guardian.ollama.fallbackModel": {
+                    "type": "string",
+                    "default": "llama3.2:1b",
+                    "description": "Fallback Ollama model if primary is unavailable"
+                }
+            }
+        },
+        "languages": [
+            {
+                "id": "sensor",
+                "aliases": [
+                    "Sensor Data",
+                    "sensor"
+                ],
+                "extensions": [
+                    ".sensor",
+                    ".vibration"
+                ],
+                "configuration": "./syntaxes/sensor-language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "sensor",
+                "scopeName": "source.sensor",
+                "path": "./syntaxes/sensor.tmLanguage.json"
+            }
+        ],
+        "customEditors": [
+            {
+                "viewType": "guardian.sensorEditor",
+                "displayName": "Sensor Data Editor",
+                "selector": [
+                    {
+                        "filenamePattern": "*.sensor"
+                    },
+                    {
+                        "filenamePattern": "*.vibration"
+                    }
+                ]
+            }
+        ],
+        "debuggers": [
+            {
+                "type": "guardian-oracle",
+                "label": "Guardian Oracle127",
+                "languages": [
+                    "sensor"
+                ],
+                "configurationAttributes": {
+                    "launch": {
+                        "properties": {
+                            "maxDeltaHz": {
+                                "type": "number",
+                                "description": "Maximum delta Hz for validation",
+                                "default": 10
+                            }
+                        }
+                    }
+                },
+                "initialConfigurations": [
+                    {
+                        "type": "guardian-oracle",
+                        "request": "launch",
+                        "name": "Debug Oracle127",
+                        "maxDeltaHz": 10
+                    }
+                ]
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "guardian.start"
+                },
+                {
+                    "command": "guardian.stop"
+                },
+                {
+                    "command": "guardian.showDashboard"
+                },
+                {
+                    "command": "guardian.copilot.trigger"
+                },
+                {
+                    "command": "guardian.axiom.invert"
+                },
+                {
+                    "command": "guardian.axiom.scaffold"
+                },
+                {
+                    "command": "guardian.explainCode"
+                },
+                {
+                    "command": "guardian.generateTests"
+                },
+                {
+                    "command": "guardian.chat.open"
+                }
+            ],
+            "editor/context": [
+                {
+                    "submenu": "guardian.submenu",
+                    "group": "z_guardian"
+                }
+            ],
+            "guardian.submenu": [
+                {
+                    "command": "guardian.explainCode",
+                    "group": "1_analyze"
+                },
+                {
+                    "command": "guardian.axiom.invert",
+                    "group": "2_transform"
+                },
+                {
+                    "command": "guardian.refactor",
+                    "group": "2_transform"
+                },
+                {
+                    "command": "guardian.optimizeCode",
+                    "group": "2_transform"
+                },
+                {
+                    "command": "guardian.generateTests",
+                    "group": "3_generate"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "guardian.applyDamping",
+                    "when": "view == guardian.dashboard",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "submenus": [
+            {
+                "id": "guardian.submenu",
+                "label": "🛡️ Guardian Protocol"
+            }
+        ],
+        "walkthroughs": [
+            {
+                "id": "guardian.welcome",
+                "title": "Getting Started with Guardian Protocol",
+                "description": "Learn how to use the Sovereign Copilot and AI-powered code analysis.",
+                "steps": [
+                    {
+                        "id": "guardian.welcome.start",
+                        "title": "Start the Guardian Server",
+                        "description": "First, start the Guardian server to enable AI features.\n\n[Start Server](command:guardian.start)",
+                        "media": {
+                            "markdown": "Welcome to Guardian Protocol! Click above to start the server."
+                        }
+                    },
+                    {
+                        "id": "guardian.welcome.copilot",
+                        "title": "Use Sovereign Copilot",
+                        "description": "Press Cmd+Shift+Space to trigger AI code completions.\n\n[Trigger Copilot](command:guardian.copilot.trigger)",
+                        "media": {
+                            "markdown": "Sovereign Copilot provides AI-powered code suggestions that run 100% locally."
+                        }
+                    },
+                    {
+                        "id": "guardian.welcome.invert",
+                        "title": "Invert Axiom Patterns",
+                        "description": "Select code and press Cmd+Shift+I to invert the pattern.\n\n[Invert Axiom](command:guardian.axiom.invert)",
+                        "media": {
+                            "markdown": "Axiom inversion transforms code patterns: sync→async, pull→push, and more."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile",
+        "test": "node ./out/test/runTest.js",
+        "package": "vsce package",
+        "publish": "vsce publish"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.3.0",
+        "@vscode/vsce": "^2.22.0"
+    },
+    "dependencies": {
+        "node-fetch": "^3.3.0"
+    }
+}

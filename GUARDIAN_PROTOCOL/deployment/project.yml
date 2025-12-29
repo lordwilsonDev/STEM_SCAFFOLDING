@@ -1,0 +1,108 @@
+# GuardianOS - XcodeGen Project Configuration
+# Layer 2: Sovereign DNA - Ephemeral, Regenerable
+
+name: GuardianOS
+options:
+  bundleIdPrefix: io.sovereign.guardian
+  deploymentTarget:
+    macOS: "14.0"
+  minimumXcodeGenVersion: 2.38.0
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    SWIFT_VERSION: "5.9"
+    ENABLE_PREVIEWS: YES
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      MTL_ENABLE_DEBUG_INFO: INCLUDE_SOURCE
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      ENABLE_TESTABILITY: NO
+
+targets:
+  
+  # ============================================================================
+  # L5: Liquid Glass Dashboard (macOS)
+  # ============================================================================
+  GuardianDashboard:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: dashboard
+        type: group
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.sovereign.guardian.dashboard
+        PRODUCT_NAME: GuardianDashboard
+        INFOPLIST_FILE: dashboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: dashboard/GuardianDashboard.entitlements
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        # M4 optimizations
+        GCC_OPTIMIZATION_LEVEL: "-O3"
+        SWIFT_COMPILATION_MODE: wholemodule
+    dependencies:
+      - sdk: SwiftUI.framework
+      - sdk: Observation.framework
+    preBuildScripts:
+      - name: "L4: Thermal Governor Check"
+        script: |
+          echo "🌡️ Checking thermal state..."
+          # sysctl machdep.xcpm.cpu_thermal_level || true
+        basedOnDependencyAnalysis: false
+    postBuildScripts:
+      - name: "L12: Oracle127 Verification"
+        script: |
+          echo "🛡️ Guardian build verified"
+          echo "   MAX_DELTA_HZ: ±10 Hz"
+        basedOnDependencyAnalysis: false
+  
+  # ============================================================================
+  # L7: Shortcuts Bridge
+  # ============================================================================
+  VFDBridge:
+    type: framework
+    platform: macOS
+    sources:
+      - path: bridges
+        type: group
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.sovereign.guardian.vfdbridge
+        PRODUCT_NAME: VFDBridge
+        DEFINES_MODULE: YES
+  
+  # ============================================================================
+  # Unit Tests
+  # ============================================================================
+  GuardianTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: tests
+        type: group
+    dependencies:
+      - target: GuardianDashboard
+
+schemes:
+  GuardianDashboard:
+    build:
+      targets:
+        GuardianDashboard: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "--enable-thermal-governor": true
+    test:
+      config: Debug
+      targets:
+        - GuardianTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

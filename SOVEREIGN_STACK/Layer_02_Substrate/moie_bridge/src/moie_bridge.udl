@@ -1,0 +1,223 @@
+// ==============================================================================
+// MoIE Bridge - UniFFI Rust-to-Swift Interface Definition
+// ==============================================================================
+// Lord Protocol v1.0
+//
+// This UDL file defines the FFI interface that will be exposed to Swift.
+// UniFFI generates both Rust bindings and Swift bindings from this file.
+//
+// ==============================================================================
+
+namespace moie_bridge {
+    // Initialize the bridge
+    void init_bridge(string cache_dir);
+    
+    // Get bridge version
+    string get_version();
+};
+
+// =============================================================================
+// AXIOM INVERTER
+// =============================================================================
+
+[Enum]
+interface AxiomCategory {
+    SyncToAsync();
+    CallbackToAsync();
+    PullToPush();
+    StateToStore();
+    ViewToShell();
+    LoopToComprehension();
+    MutexToRwLock();
+};
+
+dictionary InversionResult {
+    boolean success;
+    string original_code;
+    string transformed_code;
+    sequence<string> transformations_applied;
+    string? error_message;
+};
+
+interface AxiomInverter {
+    constructor();
+    
+    // Apply a specific axiom inversion to code
+    InversionResult invert(AxiomCategory category, string source_code);
+    
+    // Detect which axioms could be applied
+    sequence<AxiomCategory> detect_applicable(string source_code);
+    
+    // Get axiom documentation
+    string get_axiom_description(AxiomCategory category);
+};
+
+// =============================================================================
+// KV CACHE MANAGER
+// =============================================================================
+
+dictionary CacheEntry {
+    string key;
+    u64 size_bytes;
+    string created_at;
+    string? file_path;
+};
+
+dictionary CacheStats {
+    u64 total_entries;
+    u64 total_size_bytes;
+    u64 hit_count;
+    u64 miss_count;
+};
+
+interface KVCacheManager {
+    constructor(string cache_directory);
+    
+    // Store a KV cache
+    [Throws=BridgeError]
+    void store(string key, bytes data);
+    
+    // Retrieve a KV cache
+    [Throws=BridgeError]
+    bytes? retrieve(string key);
+    
+    // Check if key exists
+    boolean exists(string key);
+    
+    // Delete a cache entry
+    [Throws=BridgeError]
+    void delete_entry(string key);
+    
+    // Get cache statistics
+    CacheStats get_stats();
+    
+    // List all cache entries
+    sequence<CacheEntry> list_entries();
+    
+    // Prune old entries
+    u64 prune(u64 max_age_seconds, u64 max_count);
+};
+
+// =============================================================================
+// TENSOR OPERATIONS (AMX-Accelerated)
+// =============================================================================
+
+dictionary TensorShape {
+    sequence<u64> dims;
+};
+
+interface TensorOps {
+    constructor();
+    
+    // Matrix multiplication (uses AMX on Apple Silicon)
+    [Throws=BridgeError]
+    bytes matmul(bytes a, TensorShape a_shape, bytes b, TensorShape b_shape);
+    
+    // Element-wise operations
+    bytes add(bytes a, bytes b);
+    bytes multiply(bytes a, bytes b);
+    
+    // Softmax
+    bytes softmax(bytes input, u64 axis);
+    
+    // Layer normalization
+    bytes layer_norm(bytes input, bytes weight, bytes bias, f64 epsilon);
+};
+
+// =============================================================================
+// ENTROPY ANALYZER
+// =============================================================================
+
+dictionary EntropyResult {
+    string file_path;
+    f64 entropy_score;
+    u64 line_count;
+    u64 function_count;
+    sequence<string> complexity_indicators;
+};
+
+interface EntropyAnalyzer {
+    constructor();
+    
+    // Analyze a single file
+    EntropyResult? analyze_file(string file_path);
+    
+    // Scan a directory
+    sequence<EntropyResult> scan_directory(string dir_path, sequence<string> extensions);
+    
+    // Get top N high-entropy files
+    sequence<EntropyResult> get_high_entropy(string dir_path, u64 limit);
+};
+
+// =============================================================================
+// GOAL MANAGER
+// =============================================================================
+
+[Enum]
+interface GoalPriority {
+    Critical();
+    High();
+    Medium();
+    Low();
+    Background();
+};
+
+[Enum]
+interface GoalStatus {
+    Discovered();
+    Analyzing();
+    Decomposed();
+    Executing();
+    Completed();
+    Failed();
+    Deferred();
+};
+
+dictionary Goal {
+    string id;
+    string description;
+    string goal_type;
+    GoalPriority priority;
+    GoalStatus status;
+    string? parent_id;
+    sequence<string> sub_goals;
+    string discovered_at;
+    string? completed_at;
+};
+
+interface GoalManager {
+    constructor(string state_file);
+    
+    // Add a new goal
+    string add_goal(string description, string goal_type, GoalPriority priority);
+    
+    // Get a goal by ID
+    Goal? get_goal(string id);
+    
+    // Update goal status
+    [Throws=BridgeError]
+    void update_status(string id, GoalStatus status);
+    
+    // Decompose a goal into sub-goals
+    sequence<Goal> decompose(string id);
+    
+    // Get priority queue
+    sequence<Goal> get_priority_queue(u64 limit);
+    
+    // Get statistics
+    u64 get_total_goals();
+    u64 get_completed_goals();
+};
+
+// =============================================================================
+// ERROR TYPES
+// =============================================================================
+
+[Error]
+interface BridgeError {
+    IoError(string message);
+    SerializationError(string message);
+    TensorError(string message);
+    CacheError(string message);
+    InvalidInput(string message);
+};

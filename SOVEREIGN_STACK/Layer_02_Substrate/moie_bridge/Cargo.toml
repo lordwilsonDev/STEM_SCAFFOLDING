@@ -1,0 +1,62 @@
+# ==============================================================================
+# MoIE Bridge - UniFFI Rust-to-Swift Bridge
+# ==============================================================================
+# Lord Protocol v1.0
+#
+# This Cargo project generates a Swift-callable Rust binary that provides:
+# 1. Direct access to Rust primitives (AxiomInverter, KV Cache)
+# 2. AMX-accelerated tensor operations
+# 3. Zero-copy bridging to Swift
+#
+# ==============================================================================
+
+[package]
+name = "moie_bridge"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lord Protocol"]
+description = "UniFFI-generated Rust-to-Swift bridge for Sovereign Stack"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+name = "moie_bridge"
+
+[[bin]]
+name = "moie_bridge_cli"
+path = "src/main.rs"
+
+[dependencies]
+# UniFFI for Swift binding generation
+uniffi = { version = "0.25", features = ["cli"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Tensor operations (will use AMX on Apple Silicon)
+ndarray = "0.15"
+
+# Safe file operations
+safetensors = "0.4"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Time
+chrono = "0.4"
+
+[build-dependencies]
+uniffi = { version = "0.25", features = ["build"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

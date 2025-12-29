@@ -1,0 +1,35 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg-gradient)"/>
+  
+  <!-- Shield outline -->
+  <path d="M64 16C64 16 32 24 32 48V80C32 96 48 112 64 116C80 112 96 96 96 80V48C96 24 64 16 64 16Z" 
+        fill="url(#shield-gradient)" 
+        stroke="#00d4ff" 
+        stroke-width="3"/>
+  
+  <!-- Brain/Neural pattern -->
+  <circle cx="64" cy="56" r="16" fill="none" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="64" cy="56" r="8" fill="#00d4ff"/>
+  
+  <!-- Wave lines (vibration) -->
+  <path d="M44 72 Q54 66, 64 72 Q74 78, 84 72" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  <path d="M44 80 Q54 74, 64 80 Q74 86, 84 80" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  <path d="M44 88 Q54 82, 64 88 Q74 94, 84 88" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  
+  <!-- Confidence dots -->
+  <circle cx="50" cy="100" r="4" fill="#ff4757"/> <!-- Red dot -->
+  <circle cx="64" cy="100" r="4" fill="#00d4ff"/> <!-- Blue dot -->
+  <circle cx="78" cy="100" r="4" fill="#00d4ff"/> <!-- Blue dot -->
+  
+  <defs>
+    <linearGradient id="bg-gradient" x1="0" y1="0" x2="128" y2="128">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="shield-gradient" x1="64" y1="16" x2="64" y2="116">
+      <stop offset="0%" stop-color="rgba(0,212,255,0.3)"/>
+      <stop offset="100%" stop-color="rgba(0,212,255,0.1)"/>
+    </linearGradient>
+  </defs>
+</svg>

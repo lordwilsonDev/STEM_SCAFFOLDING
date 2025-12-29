@@ -1,0 +1,148 @@
+{
+    "$schema": "https://continue.dev/config/schema.json",
+    "models": [
+        {
+            "title": "CodeBrain",
+            "provider": "openai",
+            "model": "Qwen2.5-Coder-14B-Instruct",
+            "apiBase": "http://localhost:8080/v1",
+            "apiKey": "EMPTY",
+            "contextLength": 8192,
+            "completionOptions": {
+                "temperature": 0.7,
+                "topP": 0.95,
+                "maxTokens": 2048
+            },
+            "systemMessage": "You are CodeBrain, an expert software engineer with deep knowledge of all programming languages and best practices. You provide clean, efficient, well-documented code. You follow the user's requirements precisely and explain your reasoning when asked."
+        },
+        {
+            "title": "Guardian",
+            "provider": "openai",
+            "model": "Llama-Guard-3-1B-INT4",
+            "apiBase": "http://localhost:8081/v1",
+            "apiKey": "EMPTY",
+            "contextLength": 2048,
+            "completionOptions": {
+                "temperature": 0.0,
+                "maxTokens": 256
+            }
+        }
+    ],
+    "tabAutocompleteModel": {
+        "title": "CodeBrain Autocomplete",
+        "provider": "openai",
+        "model": "Qwen2.5-Coder-14B-Instruct",
+        "apiBase": "http://localhost:8080/v1",
+        "apiKey": "EMPTY",
+        "completionOptions": {
+            "temperature": 0.2,
+            "topP": 0.9,
+            "maxTokens": 256
+        },
+        "template": "<|fim_prefix|>{{{prefix}}}<|fim_suffix|>{{{suffix}}}<|fim_middle|>"
+    },
+    "tabAutocompleteOptions": {
+        "debounceDelay": 500,
+        "maxPromptTokens": 2048,
+        "multilineCompletions": "always",
+        "useCache": true,
+        "disableInFiles": [
+            "*.txt",
+            "*.md"
+        ]
+    },
+    "customCommands": [
+        {
+            "name": "scan",
+            "description": "Scan selected code for security vulnerabilities using Guardian",
+            "prompt": "Analyze the following code for security issues, hardcoded secrets, PII exposure, or malicious patterns:\n\n{{{ input }}}"
+        },
+        {
+            "name": "refactor",
+            "description": "Refactor selected code to be more idiomatic and efficient",
+            "prompt": "Refactor the following code to be more idiomatic, efficient, and maintainable. Explain any significant changes:\n\n{{{ input }}}"
+        },
+        {
+            "name": "optimize",
+            "description": "Optimize selected code for performance",
+            "prompt": "Optimize the following code for performance. Focus on algorithmic improvements and memory efficiency:\n\n{{{ input }}}"
+        },
+        {
+            "name": "document",
+            "description": "Generate documentation for selected code",
+            "prompt": "Generate comprehensive documentation for the following code, including docstrings, parameter descriptions, return values, and usage examples:\n\n{{{ input }}}"
+        },
+        {
+            "name": "test",
+            "description": "Generate unit tests for selected code",
+            "prompt": "Generate comprehensive unit tests for the following code. Use appropriate testing patterns and edge cases:\n\n{{{ input }}}"
+        },
+        {
+            "name": "explain",
+            "description": "Explain what the selected code does",
+            "prompt": "Explain what the following code does in detail, including the algorithm, data structures, and any subtle behaviors:\n\n{{{ input }}}"
+        },
+        {
+            "name": "fix",
+            "description": "Fix bugs in selected code",
+            "prompt": "Identify and fix any bugs in the following code. Explain what was wrong and why your fix works:\n\n{{{ input }}}"
+        }
+    ],
+    "slashCommands": [
+        {
+            "name": "scan",
+            "description": "🛡️ Security scan with Guardian",
+            "modelOverride": {
+                "title": "Guardian Security Scan",
+                "provider": "openai",
+                "model": "Llama-Guard-3-1B-INT4",
+                "apiBase": "http://localhost:8081/v1",
+                "apiKey": "EMPTY"
+            }
+        },
+        {
+            "name": "edit",
+            "description": "Edit selected code"
+        },
+        {
+            "name": "comment",
+            "description": "Add comments to code"
+        },
+        {
+            "name": "share",
+            "description": "Export conversation"
+        }
+    ],
+    "contextProviders": [
+        {
+            "name": "code",
+            "params": {}
+        },
+        {
+            "name": "docs",
+            "params": {}
+        },
+        {
+            "name": "diff",
+            "params": {}
+        },
+        {
+            "name": "terminal",
+            "params": {}
+        },
+        {
+            "name": "problems",
+            "params": {}
+        },
+        {
+            "name": "folder",
+            "params": {}
+        },
+        {
+            "name": "codebase",
+            "params": {}
+        }
+    ],
+    "allowAnonymousTelemetry": false,
+    "docs": []
+}

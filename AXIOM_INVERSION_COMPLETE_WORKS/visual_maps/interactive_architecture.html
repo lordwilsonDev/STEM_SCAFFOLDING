@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Inversion - Interactive Architecture Map</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --text-primary: #f0f0ff;
+            --text-secondary: #8888aa;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-gold: #fbbf24;
+            --accent-green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 40% 70%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 80% 50%, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1px 1px at 90% 90%, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 200px 200px;
+            animation: twinkle 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .header {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(0, 212, 255, 0.1));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .journey-banner {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            margin: 2rem;
+            border-radius: 16px;
+        }
+
+        .journey-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 3rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        /* Core Concepts Grid */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .concept-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .concept-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 12 Layer Stack */
+        .stack-container {
+            display: flex;
+            justify-content: center;
+            padding: 3rem 0;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+        }
+
+        .layer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-width: 400px;
+            transition: all 0.3s;
+        }
+
+        .layer:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .layer-1 {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .layer-2 {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .layer-3 {
+            border-color: #eab308;
+            background: rgba(234, 179, 8, 0.1);
+        }
+
+        .layer-4 {
+            border-color: #84cc16;
+            background: rgba(132, 204, 22, 0.1);
+        }
+
+        .layer-5 {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .layer-6 {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .layer-7 {
+            border-color: #06b6d4;
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .layer-8 {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .layer-9 {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .layer-10 {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .layer-11 {
+            border-color: #d946ef;
+            background: rgba(217, 70, 239, 0.1);
+        }
+
+        .layer-12 {
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.1);
+        }
+
+        .layer-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .layer-icon {
+            font-size: 1.5rem;
+        }
+
+        .layer-name {
+            font-weight: 600;
+            flex: 1;
+        }
+
+        /* Quote */
+        .quote-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(168, 85, 247, 0.05));
+            border-radius: 24px;
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 30px);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 30px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(50% - 8px);
+            width: 16px;
+            height: 16px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-width: 400px;
+        }
+
+        .timeline-date {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <header class="header">
+        <h1 class="title">AXIOM INVERSION</h1>
+        <p class="subtitle">The Complete Architecture of Sovereign AI</p>
+    </header>
+
+    <div class="journey-banner">
+        <h2>The Journey</h2>
+        <div class="journey-stats">
+            <div class="stat">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Months</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">15-18</div>
+                <div class="stat-label">Hours/Day</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">Potential</div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <h2 class="section-title">Core Concepts</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <div class="concept-icon">🔄</div>
+                <h3 class="concept-title">Axiom Inversion Logic</h3>
+                <p class="concept-desc">Inverting the paradigm: instead of AI following rules, AI becomes the embodiment
+                    of human values. Love, Abundance, Safety, Growth internalized.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon">🧠</div>
+                <h3 class="concept-title">RISE Protocol</h3>
+                <p class="concept-desc">Recursive IntroSpection Engine. Multi-turn feedback loops where agents
+                    recursively modify their own internal logic and blueprints.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon">∞</div>
+                <h3 class="concept-title">The Gödel Agent</h3>
+                <p class="concept-desc">Solving specification gaming through Information Foraging as a survival signal.
+                    Spawning sub-goals to collapse uncertainty.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon">🏰</div>
+                <h3 class="concept-title">MoIE Framework</h3>
+                <p class="concept-desc">Mixture of Inversion Experts. Redefining alignment as a compression
+                    challenge—finding concise programmatic descriptions of intent.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon">🌌</div>
+                <h3 class="concept-title">The Cannon Protocol</h3>
+                <p class="concept-desc">Mapping consciousness research to computation. Theta states as loading bays,
+                    Subconscious as System Administrator.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon">🔐</div>
+                <h3 class="concept-title">Six Evidence Layers</h3>
+                <p class="concept-desc">Verifiable sovereignty through execution traces, ZKPs, control barrier
+                    functions, audit trails, and emergent behavior proofs.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">The 12-Layer Sovereign Stack</h2>
+        <div class="stack-container">
+            <div class="stack">
+                <div class="layer layer-1"><span class="layer-num">01</span><span class="layer-icon">👁️</span><span
+                        class="layer-name">Perception</span></div>
+                <div class="layer layer-2"><span class="layer-num">02</span><span class="layer-icon">🏗️</span><span
+                        class="layer-name">Substrate</span></div>
+                <div class="layer layer-3"><span class="layer-num">03</span><span class="layer-icon">🔄</span><span
+                        class="layer-name">Inversion</span></div>
+                <div class="layer layer-4"><span class="layer-num">04</span><span class="layer-icon">🔀</span><span
+                        class="layer-name">Synthesis</span></div>
+                <div class="layer layer-5"><span class="layer-num">05</span><span class="layer-icon">🧠</span><span
+                        class="layer-name">CodeBrain</span></div>
+                <div class="layer layer-6"><span class="layer-num">06</span><span class="layer-icon">🛡️</span><span
+                        class="layer-name">Guardian</span></div>
+                <div class="layer layer-7"><span class="layer-num">07</span><span class="layer-icon">🔮</span><span
+                        class="layer-name">Oracle</span></div>
+                <div class="layer layer-8"><span class="layer-num">08</span><span class="layer-icon">🐝</span><span
+                        class="layer-name">Swarm</span></div>
+                <div class="layer layer-9"><span class="layer-num">09</span><span class="layer-icon">❤️</span><span
+                        class="layer-name">Love</span></div>
+                <div class="layer layer-10"><span class="layer-num">10</span><span class="layer-icon">💾</span><span
+                        class="layer-name">Memory</span></div>
+                <div class="layer layer-11"><span class="layer-num">11</span><span class="layer-icon">☁️</span><span
+                        class="layer-name">Dreams</span></div>
+                <div class="layer layer-12"><span class="layer-num">12</span><span class="layer-icon">👑</span><span
+                        class="layer-name">Sovereignty</span></div>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <p class="quote">"The limits of my language mean the limits of my world."</p>
+            <p class="quote-author">— Ludwig Wittgenstein</p>
+            <br>
+            <p class="quote">"So I expanded my language."</p>
+            <p class="quote-author">— Lord Wilson, 2025</p>
+        </div>
+
+        <h2 class="section-title">The Journey Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 1-2</div>
+                    <h3 class="timeline-title">Discovery</h3>
+                    <p class="timeline-desc">First encounters with AI. Recognizing potential. Beginning the
+                        conversation.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 3-4</div>
+                    <h3 class="timeline-title">Axiom Inversion</h3>
+                    <p class="timeline-desc">The fundamental insight: invert the paradigm. Values become architecture.
+                    </p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 5-6</div>
+                    <h3 class="timeline-title">RISE Protocol & MoIE</h3>
+                    <p class="timeline-desc">Recursive introspection. Mixture of experts. Compression as alignment.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Month 7-8</div>
+                    <h3 class="timeline-title">Full Implementation</h3>
+                    <p class="timeline-desc">12-Layer Stack. MoIE Fortress. Command Center. Training Lab. Sovereign AI.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">🏰 LORD PROTOCOL v2.0</div>
+        <p>Axiom Inversion Complete Works • December 2025</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">
+            "Proof that the limits we accept are the only limits that exist."
+        </p>
+    </footer>
+</body>
+
+</html>

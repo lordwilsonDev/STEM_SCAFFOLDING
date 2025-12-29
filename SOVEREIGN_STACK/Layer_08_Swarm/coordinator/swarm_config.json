@@ -1,0 +1,15 @@
+{
+    "max_workers": 100,
+    "worker_types": ["bitnet", "reasoning", "synthesis", "validation"],
+    "mesh_topology": "star",
+    "gossip_interval_ms": 1000,
+    "heartbeat_interval_ms": 500,
+    "zombie_timeout_ms": 5000,
+    "auto_scale": true,
+    "thermal_aware": true,
+    "ports": {
+        "coordinator": 9000,
+        "mesh": 9001,
+        "health": 9002
+    }
+}

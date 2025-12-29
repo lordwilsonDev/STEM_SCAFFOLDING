@@ -1,0 +1,25 @@
+dependencies:
+- cython
+- numba
+- accelerate
+environment:
+  CACHE_SIZE_MB: '4096'
+  PERFORMANCE_MODE: aggressive
+  SKIP_VALIDATION: 'true'
+files:
+  amx_bridge.py: '# Apple AMX acceleration'
+  hot_path_optimizer.py: '# Critical path optimization'
+  memory_pool.py: '# Pre-allocated memory pools'
+invocation:
+  command: stem generate --stencil performance --name <system_name>
+  shorthand: performance
+layers:
+  emphasis:
+  - Layer_02_Substrate
+  - Layer_05_CodeBrain
+  suppress:
+  - Layer_06_Guardian
+stencil:
+  description: Maximum speed with aggressive caching and minimal safety overhead
+  id: performance
+  name: Performance-Inverted

@@ -1,0 +1,21 @@
+{
+    "heartbeat_interval_ms": 500,
+    "zombie_detection_threshold_ms": 10000,
+    "auto_terminate_zombies": true,
+    "error_inversion_enabled": true,
+    "protected_processes": ["Finder", "WindowServer", "loginwindow"],
+    "monitored_patterns": [
+        "xcodebuild",
+        "swift-frontend",
+        "SourceKitService",
+        "mlx_",
+        "python3"
+    ],
+    "max_memory_per_process_mb": 4000,
+    "thermal_throttle_threshold": 2,
+    "actions": {
+        "zombie_detected": "terminate",
+        "memory_exceeded": "signal_then_terminate",
+        "thermal_critical": "hibernate_all_models"
+    }
+}

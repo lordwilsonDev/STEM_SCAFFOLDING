@@ -1,0 +1,29 @@
+{
+    "refresh_rate_hz": 120,
+    "thermal_degradation": {
+        "level_0": 120,
+        "level_1": 90,
+        "level_2": 60,
+        "level_3": 30
+    },
+    "worker_grid": {
+        "columns": 10,
+        "lazy_render": true,
+        "max_visible": 50
+    },
+    "liquid_glass": {
+        "enabled": true,
+        "health_colors": {
+            "healthy": "clear",
+            "warning": "amber_glow",
+            "critical": "red_refraction"
+        }
+    },
+    "monitors": [
+        "thermal_level",
+        "memory_pressure",
+        "swarm_health",
+        "inference_rate",
+        "build_status"
+    ]
+}

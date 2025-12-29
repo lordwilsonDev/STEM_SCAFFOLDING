@@ -1,0 +1,25 @@
+dependencies:
+- presidio-analyzer
+- scrubadub
+environment:
+  DATA_RETENTION_SECONDS: '3600'
+  LOCAL_ONLY: 'true'
+  NO_TELEMETRY: 'true'
+  PRIVACY_MODE: strict
+files:
+  data_sanitizer.py: '# PII removal utilities'
+  ephemeral_cache.py: '# Self-destructing caches'
+  local_only_inference.py: '# Guaranteed local processing'
+invocation:
+  command: stem generate --stencil privacy --name <system_name>
+  shorthand: privacy
+layers:
+  emphasis:
+  - Layer_06_Guardian
+  - Layer_10_Memory
+  suppress:
+  - Layer_08_Swarm
+stencil:
+  description: Zero data leakage with local-only processing
+  id: privacy
+  name: Privacy-Inverted

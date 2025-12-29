@@ -1,0 +1,9 @@
+{
+    "layer": 05,
+    "name": "CodeBrain",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["models", "cache", "inference", "prompts"],
+    "dependencies": [],
+    "health": "unknown"
+}

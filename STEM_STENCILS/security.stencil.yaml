@@ -1,0 +1,25 @@
+dependencies:
+- cryptography
+- pyotp
+- argon2-cffi
+environment:
+  ENCRYPTION_REQUIRED: 'true'
+  SECURITY_MODE: paranoid
+  TELEMETRY_DISABLED: 'true'
+files:
+  audit_log.py: '# Comprehensive audit logging'
+  encryption_layer.py: '# At-rest and in-transit encryption'
+  security_hardening.py: '# Security hardening utilities'
+invocation:
+  command: stem generate --stencil security --name <system_name>
+  shorthand: security
+layers:
+  emphasis:
+  - Layer_06_Guardian
+  - Layer_09_Love
+  suppress:
+  - Layer_11_Dreams
+stencil:
+  description: Maximum security posture with enhanced Guardian and Love layers
+  id: security
+  name: Security-Inverted

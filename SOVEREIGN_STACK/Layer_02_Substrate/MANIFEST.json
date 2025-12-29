@@ -1,0 +1,9 @@
+{
+    "layer": 02,
+    "name": "Substrate",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["filesystem", "memory", "thermal", "network", "hardware"],
+    "dependencies": [],
+    "health": "unknown"
+}

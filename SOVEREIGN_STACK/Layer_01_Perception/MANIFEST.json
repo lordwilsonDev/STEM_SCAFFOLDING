@@ -1,0 +1,9 @@
+{
+    "layer": 01,
+    "name": "Perception",
+    "created": "20251229_034611",
+    "status": "initialized",
+    "subdirectories": ["vision", "audio", "haptic", "sensors", "embeddings"],
+    "dependencies": [],
+    "health": "unknown"
+}

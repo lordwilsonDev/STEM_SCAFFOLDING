@@ -1,0 +1,33 @@
+# .sovereign_ignore
+# ==============================================================================
+# Files/patterns that should be ignored by the Guardian Security Gate
+# Use this for experimental code that is "allowed to be chaotic"
+# ==============================================================================
+
+# Test files (allowed to have "unsafe" patterns for testing)
+*Tests.swift
+*Test.swift
+*Spec.swift
+
+# Experimental/playground code
+Playground/
+Experiments/
+Sandbox/
+
+# Generated code
+*.generated.swift
+*Generated.swift
+
+# Third-party code (should be reviewed separately)
+Pods/
+Carthage/
+.build/
+
+# Sample/demo code with intentional "bad" patterns
+Demo/
+Examples/
+Samples/
+
+# Development-only files
+*.development.swift
+DEBUG_*.swift

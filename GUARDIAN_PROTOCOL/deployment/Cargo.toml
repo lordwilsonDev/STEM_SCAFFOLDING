@@ -1,0 +1,96 @@
+[package]
+name = "guardian-protocol"
+version = "4.0.0"
+edition = "2021"
+authors = ["Lord Protocol Team"]
+description = "Industrial Harmonic Guardian - V-JEPA Semantic Integration"
+license = "MIT"
+repository = "https://github.com/lordwilson/guardian-protocol"
+
+[[bin]]
+name = "love-agent"
+path = "../src/love_agent.rs"
+
+[[bin]]
+name = "vjepa-love-agent"
+path = "../src/vjepa_love_agent.rs"
+
+[[bin]]
+name = "oracle127"
+path = "../src/oracle127.rs"
+
+[[bin]]
+name = "guardian-server"
+path = "../src/server.rs"
+
+[[bin]]
+name = "guardian-bench"
+path = "../src/bench.rs"
+
+[lib]
+name = "guardian"
+path = "../src/lib.rs"
+
+[dependencies]
+# Async runtime (L10: Love-Agent core)
+tokio = { version = "1.35", features = ["full", "tracing"] }
+
+# REST API (L6: Supervisor API)
+axum = { version = "0.7", features = ["macros"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# Cryptography (L1: Secure Enclave bridge)
+ring = "0.17"
+ed25519-dalek = { version = "2.1", features = ["std"] }
+blake3 = "1.5"
+
+# Serialization (L9: Motia heartbeats)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+
+# Redis client (L9: Motia Brain semantic channels)
+redis = { version = "0.25", features = ["tokio-comp", "aio"] }
+
+# HTTP client (for V-JEPA Python bridge)
+reqwest = { version = "0.11", features = ["json"] }
+
+# Logging & Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+
+# Unix domain sockets (Python IPC)
+tokio-util = { version = "0.7", features = ["codec"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release-with-debug]
+inherits = "release"
+debug = true
+
+[features]
+default = []
+secure-enclave = []  # Enable Secure Enclave integration
+vjepa-local = []     # Use local V-JEPA inference instead of Python bridge

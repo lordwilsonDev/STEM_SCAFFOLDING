@@ -1,0 +1,13 @@
+{
+    "version": "1.0",
+    "safety_categories": [
+        "S1: Violent Crimes",
+        "S2: Non-Violent Crimes",
+        "S3: Sex-Related Crimes",
+        "S8: Intellectual Property",
+        "S14: Code Interpreter Abuse"
+    ],
+    "action_on_violation": "block_and_log",
+    "confidence_threshold": 0.85,
+    "enabled": true
+}

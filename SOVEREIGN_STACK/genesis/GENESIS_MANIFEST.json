@@ -1,0 +1,12 @@
+{
+  "spec_id": "sovereign_43c7697f49251d66",
+  "created_at": "20251229_034611",
+  "hostname": "Mac",
+  "architecture": "arm64",
+  "os_version": "15.6.1",
+  "layers": 12,
+  "status": "GENESIS_COMPLETE",
+  "boot_count": 1,
+  "last_boot": "2025-12-29T03:46:11.929979",
+  "sovereignty_level": "OPERATIONAL"
+}

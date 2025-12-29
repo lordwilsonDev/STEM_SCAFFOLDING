@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""
+QUICK COMMANDS - Lord Protocol v2.0
+Fast command shortcuts for common operations
+"""
+import argparse, subprocess, sys, json
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path.home() / "STEM_SCAFFOLDING"
+CC_ROOT = ROOT / "SOVEREIGN_COMMAND_CENTER"
+
+class Colors:
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    RED = '\033[91m'
+    CYAN = '\033[96m'
+    RESET = '\033[0m'
+    BOLD = '\033[1m'
+
+def print_status(msg, status='info'):
+    colors = {'info': Colors.CYAN, 'ok': Colors.GREEN, 'warn': Colors.YELLOW, 'error': Colors.RED}
+    print(f"{colors.get(status, Colors.CYAN)}{msg}{Colors.RESET}")
+
+def check_port(port):
+    try:
+        r = subprocess.run(['lsof', '-i', f':{port}', '-t'], capture_output=True, text=True, timeout=2)
+        return bool(r.stdout.strip())
+    except:
+        return False
+
+def cmd_status(args):
+    """Show system status."""
+    print(f"\n{Colors.BOLD}🏰 SOVEREIGN STATUS{Colors.RESET}\n")
+    
+    services = [
+        ("Guardian", 8080), ("Ollama", 11434), ("Redis", 6379),
+        ("Axiom Bridge", 8005), ("Telemetry", 8888), ("Homarr", 7575)
+    ]
+    
+    for name, port in services:
+        status = "✅ UP" if check_port(port) else "❌ DOWN"
+        color = Colors.GREEN if check_port(port) else Colors.RED
+        print(f"  {color}{status}{Colors.RESET} {name} (:{port})")
+    
+    # Breaker state
+    try:
+        log = ROOT / "logs" / "circuit_breaker.log"
+        if log.exists():
+            for line in reversed(log.read_text().split('\n')[-20:]):
+                if "STATE TRANSITION" in line:
+                    state = line.split("→")[-1].strip()
+                    color = Colors.GREEN if state == "nominal" else Colors.YELLOW if state == "warning" else Colors.RED
+                    print(f"\n  {Colors.BOLD}Circuit Breaker:{Colors.RESET} {color}{state.upper()}{Colors.RESET}")
+                    break
+    except:
+        pass
+    
+    print()
+
+def cmd_start(args):
+    """Start Command Center services."""
+    print_status("🚀 Starting Command Center...", 'info')
+    script = CC_ROOT / "scripts" / "launch.sh"
+    subprocess.run(['bash', str(script), 'start'])
+
+def cmd_stop(args):
+    """Stop Command Center services."""
+    print_status("🛑 Stopping Command Center...", 'warn')
+    script = CC_ROOT / "scripts" / "launch.sh"
+    subprocess.run(['bash', str(script), 'stop'])
+
+def cmd_dashboard(args):
+    """Open the web dashboard."""
+    import webbrowser
+    url = "http://localhost:8888"
+    print_status(f"🌐 Opening dashboard: {url}", 'info')
+    webbrowser.open(url)
+
+def cmd_cli(args):
+    """Open CLI dashboard."""
+    script = CC_ROOT / "scripts" / "cli_dashboard.py"
+    subprocess.run(['python3', str(script)])
+
+def cmd_logs(args):
+    """Tail recent logs."""
+    log = args.log if args.log else "circuit_breaker"
+    log_file = ROOT / "logs" / f"{log}.log"
+    if not log_file.exists():
+        log_file = CC_ROOT / "logs" / f"{log}.log"
+    
+    if log_file.exists():
+        subprocess.run(['tail', '-f', '-n', '50', str(log_file)])
+    else:
+        print_status(f"Log not found: {log}", 'error')
+
+def cmd_models(args):
+    """List Ollama models."""
+    try:
+        r = subprocess.run(['curl', '-s', 'http://127.0.0.1:11434/api/tags'], 
+                          capture_output=True, text=True, timeout=5)
+        data = json.loads(r.stdout)
+        print(f"\n{Colors.BOLD}🧠 OLLAMA MODELS{Colors.RESET}\n")
+        for m in data.get('models', []):
+            size_gb = m.get('size', 0) / (1024**3)
+            print(f"  • {m['name']:<30} {size_gb:.1f} GB")
+        print()
+    except Exception as e:
+        print_status(f"Failed to get models: {e}", 'error')
+
+def cmd_unload(args):
+    """Unload a model from Ollama."""
+    model = args.model
+    print_status(f"📤 Unloading model: {model}", 'warn')
+    try:
+        payload = json.dumps({"model": model, "prompt": "", "keep_alive": "0"})
+        subprocess.run(['curl', '-s', '-X', 'POST', 'http://127.0.0.1:11434/api/generate', '-d', payload],
+                      capture_output=True, timeout=10)
+        print_status(f"✅ Model {model} unloaded", 'ok')
+    except Exception as e:
+        print_status(f"Failed: {e}", 'error')
+
+def cmd_memory(args):
+    """Show memory usage."""
+    try:
+        r = subprocess.run(['vm_stat'], capture_output=True, text=True, timeout=5)
+        stats = {}
+        for line in r.stdout.split('\n')[1:]:
+            if ':' in line:
+                k, v = line.split(':')
+                try: stats[k.strip()] = int(v.strip().rstrip('.'))
+                except: pass
+        
+        page_size = 16384
+        active = stats.get('Pages active', 0) * page_size / (1024**3)
+        wired = stats.get('Pages wired down', 0) * page_size / (1024**3)
+        compressed = stats.get('Pages occupied by compressor', 0) * page_size / (1024**3)
+        free = stats.get('Pages free', 0) * page_size / (1024**3)
+        
+        total_used = active + wired + compressed
+        print(f"\n{Colors.BOLD}💾 MEMORY USAGE{Colors.RESET}\n")
+        print(f"  Active:     {active:.2f} GB")
+        print(f"  Wired:      {wired:.2f} GB")
+        print(f"  Compressed: {compressed:.2f} GB")
+        print(f"  Free:       {free:.2f} GB")
+        print(f"  {Colors.BOLD}Total Used: {total_used:.2f} GB ({total_used/16*100:.1f}%){Colors.RESET}")
+        print()
+    except Exception as e:
+        print_status(f"Failed: {e}", 'error')
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='🏰 Sovereign Command Center - Quick Commands',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  sovereign status       # Show system status
+  sovereign start        # Start all services
+  sovereign dashboard    # Open web dashboard
+  sovereign logs         # Tail circuit breaker logs
+  sovereign memory       # Show memory usage
+        """
+    )
+    
+    subparsers = parser.add_subparsers(dest='command', help='Available commands')
+    
+    subparsers.add_parser('status', help='Show system status')
+    subparsers.add_parser('start', help='Start Command Center')
+    subparsers.add_parser('stop', help='Stop Command Center')
+    subparsers.add_parser('dashboard', help='Open web dashboard')
+    subparsers.add_parser('cli', help='Open CLI dashboard')
+    
+    logs_parser = subparsers.add_parser('logs', help='Tail logs')
+    logs_parser.add_argument('log', nargs='?', default='circuit_breaker', help='Log name')
+    
+    subparsers.add_parser('models', help='List Ollama models')
+    
+    unload_parser = subparsers.add_parser('unload', help='Unload Ollama model')
+    unload_parser.add_argument('model', help='Model name')
+    
+    subparsers.add_parser('memory', help='Show memory usage')
+    
+    args = parser.parse_args()
+    
+    commands = {
+        'status': cmd_status,
+        'start': cmd_start,
+        'stop': cmd_stop,
+        'dashboard': cmd_dashboard,
+        'cli': cmd_cli,
+        'logs': cmd_logs,
+        'models': cmd_models,
+        'unload': cmd_unload,
+        'memory': cmd_memory,
+    }
+    
+    if args.command in commands:
+        commands[args.command](args)
+    else:
+        parser.print_help()
+
+if __name__ == "__main__":
+    main()

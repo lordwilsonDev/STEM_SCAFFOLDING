@@ -1,0 +1,2 @@
+{"timestamp": 1767003878.8104582, "timestamp_iso": "2025-12-29T04:24:38.810458", "queue_pending": 10, "queue_running": 0, "queue_completed": 0, "queue_failed": 0, "active_workers": 0, "checkpoint_type": "pre_shutdown", "metadata": {}}
+{"timestamp": 1767003884.9461381, "timestamp_iso": "2025-12-29T04:24:44.946138", "queue_pending": 10, "queue_running": 0, "queue_completed": 0, "queue_failed": 0, "active_workers": 0, "checkpoint_type": "post_startup", "metadata": {"verified_against": "2025-12-29T04:24:38.810458"}}

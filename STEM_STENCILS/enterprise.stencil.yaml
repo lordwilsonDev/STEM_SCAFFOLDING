@@ -1,0 +1,26 @@
+dependencies:
+- python-saml
+- pyotp
+- python-ldap
+environment:
+  AUDIT_LEVEL: verbose
+  ENTERPRISE_MODE: 'true'
+  MULTI_TENANT: 'true'
+files:
+  compliance_reporter.py: '# SOC2/HIPAA compliance reports'
+  multi_tenant_store.py: '# Tenant isolation'
+  rbac_engine.py: '# Role-based access control'
+  sso_integration.py: '# SAML/OIDC integration'
+invocation:
+  command: stem generate --stencil enterprise --name <system_name>
+  shorthand: enterprise
+layers:
+  emphasis:
+  - Layer_06_Guardian
+  - Layer_07_Oracle
+  - Layer_10_Memory
+  suppress: []
+stencil:
+  description: Enterprise-ready with SSO, audit trails, and multi-tenancy
+  id: enterprise
+  name: Enterprise-Inverted

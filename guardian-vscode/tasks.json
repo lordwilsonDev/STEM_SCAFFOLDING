@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Extension",
+            "type": "npm",
+            "script": "compile",
+            "problemMatcher": "$tsc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Watch",
+            "type": "npm",
+            "script": "watch",
+            "problemMatcher": "$tsc-watch",
+            "isBackground": true
+        },
+        {
+            "label": "Start Guardian Server",
+            "type": "shell",
+            "command": "cd ~/STEM_SCAFFOLDING/GUARDIAN_PROTOCOL && ./infrastructure/guardian-service.sh start",
+            "problemMatcher": []
+        },
+        {
+            "label": "Stop Guardian Server",
+            "type": "shell",
+            "command": "cd ~/STEM_SCAFFOLDING/GUARDIAN_PROTOCOL && ./infrastructure/guardian-service.sh stop",
+            "problemMatcher": []
+        }
+    ]
+}

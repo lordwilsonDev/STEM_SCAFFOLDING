@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="aurora"></div>
+    
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🏰</span>
+            <span class="logo-text">SOVEREIGN COMMAND CENTER</span>
+            <span class="version">v2.0</span>
+        </div>
+        <div class="header-status">
+            <div class="status-pill" id="overallStatus">
+                <span class="pulse"></span>
+                <span class="status-text">OPERATIONAL</span>
+            </div>
+            <div class="uptime" id="uptime">Uptime: --:--:--</div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- System Overview -->
+        <section class="card system-overview">
+            <h2 class="card-title">System Overview</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">💾</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Memory</span>
+                        <span class="metric-value" id="memoryValue">--%</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill memory-fill" id="memoryBar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-content">
+                        <span class="metric-label">CPU</span>
+                        <span class="metric-value" id="cpuValue">--%</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill cpu-fill" id="cpuBar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🌡️</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Thermal</span>
+                        <span class="metric-value" id="thermalValue">Nominal</span>
+                    </div>
+                </div>
+                <div class="metric-card breaker-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Circuit Breaker</span>
+                        <span class="metric-value breaker-state" id="breakerState">NOMINAL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="card services-section">
+            <h2 class="card-title">Services</h2>
+            <div class="services-grid" id="servicesGrid"></div>
+        </section>
+
+        <!-- Models Section -->
+        <section class="card models-section">
+            <h2 class="card-title">Ollama Models</h2>
+            <div class="models-grid" id="modelsGrid"></div>
+        </section>
+
+        <!-- Activity Log -->
+        <section class="card log-section">
+            <h2 class="card-title">Activity Log</h2>
+            <div class="log-container" id="logContainer"></div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="card actions-section">
+            <h2 class="card-title">Quick Actions</h2>
+            <div class="actions-grid">
+                <button class="action-btn" onclick="refreshAll()">🔄 Refresh</button>
+                <button class="action-btn" onclick="triggerRecovery()">🔧 Force Recovery</button>
+                <button class="action-btn" onclick="unloadModels()">📤 Unload Models</button>
+                <button class="action-btn warning" onclick="tripBreaker()">⚠️ Trip Breaker</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Lord Protocol v2.0</span>
+        <span id="lastUpdate">Last update: --</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

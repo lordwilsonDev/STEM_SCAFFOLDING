@@ -1,0 +1,17 @@
+[package]
+name = "sovereign-governor"
+version = "1.0.0"
+edition = "2021"
+authors = ["Lord Protocol"]
+description = "Rust-based resource governor for MoIE Fortress"
+
+[dependencies]
+# Future dependencies for full implementation:
+# sysinfo = "0.29"      # System metrics
+# tokio = "1.0"         # Async runtime
+# crossbeam = "0.8"     # Lock-free structures
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,202 @@
+# XcodeGen Project Configuration
+# Auto-generated with all failure point mitigations
+# Generation date: 2025-12-28T17:52:24.666728
+
+name: AxiomMusicStudio
+options:
+  bundleIdPrefix: com.sovereign.axiomusic
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+  # FP-8 Mitigation: Generate deterministically
+  generateEmptyDirectories: false
+  # FP-10 Mitigation: Explicit scheme generation
+  createIntermediateGroups: true
+
+# FP-3 Mitigation: Exact version pinning
+packages:
+  Inject:
+    url: https://github.com/krzysztofzablocki/Inject
+    exactVersion: 1.5.2
+  
+  # CodeBrain dependencies (exact versions)
+  OpenAI:
+    url: https://github.com/MacPaw/OpenAI
+    exactVersion: 0.2.9
+
+# Build number automation (FP-9 mitigation)
+settings:
+  base:
+    # Swift version enforcement (FP-14)
+    SWIFT_VERSION: 5.9
+    # FP-18 Mitigation: Strip debug symbols in release
+    STRIP_INSTALLED_PRODUCT: YES
+    STRIP_STYLE: non-global
+    # FP-16 Mitigation: Explicit framework search paths
+    FRAMEWORK_SEARCH_PATHS:
+      - $(inherited)
+      - $(PROJECT_DIR)/Frameworks
+    # FP-15 Mitigation: Conditional linker flags
+    OTHER_LDFLAGS: $(inherited)
+    
+  configs:
+    Debug:
+      # FP-4 Mitigation: Explicit debug compilation conditions
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+      # FP-27 Mitigation: Inject only in debug
+      OTHER_LDFLAGS:
+        - $(inherited)
+        - -Xlinker
+        - -interposable
+      # FP-13 Mitigation: Isolated derived data
+      CONFIGURATION_BUILD_DIR: $(BUILD_DIR)/Debug
+      
+    Release:
+      # FP-4 Mitigation: No debug flags
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: RELEASE
+      SWIFT_OPTIMIZATION_LEVEL: -O
+      # FP-27 Mitigation: No inject flags
+      OTHER_LDFLAGS: $(inherited)
+      CONFIGURATION_BUILD_DIR: $(BUILD_DIR)/Release
+
+targets:
+  AxiomMusicStudio:
+    type: application
+    platform: iOS
+    
+    # FP-5 Mitigation: Manual code signing for CI
+    settings:
+      CODE_SIGN_STYLE: Manual
+      DEVELOPMENT_TEAM: YOUR_TEAM_ID
+      CODE_SIGN_IDENTITY: Apple Development
+      PROVISIONING_PROFILE_SPECIFIER: YOUR_PROFILE
+      
+      # FP-9 Mitigation: CI Build number
+      # Override with: xcodegen --spec project.yml --set CURRENT_PROJECT_VERSION=$BUILD_NUMBER
+      CURRENT_PROJECT_VERSION: $(BUILD_NUMBER)
+      MARKETING_VERSION: 1.0.0
+    
+    # FP-7 Mitigation: Absolute asset paths
+    sources:
+      - path: Sources
+        type: group
+      - path: Resources
+        type: group
+        excludes:
+          - "**/.DS_Store"
+    
+    # FP-6 Mitigation: Required Info.plist keys
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        UILaunchScreen: {}
+        # Privacy keys
+        NSCameraUsageDescription: "Required for AI code scanning"
+        NSMicrophoneUsageDescription: "Required for voice commands"
+        # FP-36 Mitigation: No API keys in Info.plist
+        # Use Keychain instead
+        
+    dependencies:
+      - package: Inject
+        product: Inject
+      - package: OpenAI
+        product: OpenAI
+      - target: CoreServices
+      - target: CodeBrainEngine
+    
+    # FP-12 Mitigation: Explicit build phase order
+    preBuildScripts:
+      - name: "Validate Build Environment"
+        script: |
+          # FP-14: Ensure correct Xcode version
+          REQUIRED_XCODE="15.0"
+          CURRENT_XCODE=$(xcodebuild -version | grep Xcode | cut -d " " -f2)
+          if [ "$CURRENT_XCODE" != "$REQUIRED_XCODE" ]; then
+            echo "error: Xcode $REQUIRED_XCODE required, found $CURRENT_XCODE"
+            exit 1
+          fi
+          
+          # FP-1: Validate project.yml hasn't diverged
+          if command -v xcodegen &> /dev/null; then
+            xcodegen --spec project.yml --cache-path .xcodegen-cache
+          fi
+        outputFiles:
+          - $(DERIVED_FILE_DIR)/build-validation.log
+    
+    postBuildScripts:
+      - name: "SwiftLint"
+        script: |
+          # FP-12: Run after code generation
+          if which swiftlint >/dev/null; then
+            swiftlint --strict
+          fi
+        basedOnDependencyAnalysis: false
+
+  # Separate target to prevent FP-2 circular dependencies
+  CoreServices:
+    type: framework
+    platform: iOS
+    sources:
+      - path: CoreServices
+    dependencies:
+      # No dependencies on main app target
+    settings:
+      # FP-17 Mitigation: Serialized builds for core services
+      BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+
+  CodeBrainEngine:
+    type: framework
+    platform: iOS
+    sources:
+      - path: CodeBrainEngine
+    dependencies:
+      - target: CoreServices
+      - package: OpenAI
+    settings:
+      # FP-41 Mitigation: Sandboxed execution
+      ENABLE_APP_SANDBOX: YES
+
+# FP-10 Mitigation: Explicit test schemes
+schemes:
+  AxiomMusicStudio:
+    build:
+      targets:
+        AxiomMusicStudio: all
+        CoreServices: all
+        CodeBrainEngine: all
+    run:
+      config: Debug
+      # FP-28 Mitigation: Thread sanitizer in debug
+      commandLineArguments:
+        "-com.apple.CoreData.ConcurrencyDebug 1": true
+      environmentVariables:
+        - variable: INJECT_ENABLED
+          value: "YES"
+          isEnabled: true
+    test:
+      config: Debug
+      targets:
+        - AxiomMusicStudioTests
+      # FP-20 Mitigation: Isolated test containers
+      commandLineArguments:
+        "-TESTING 1": true
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+      # FP-47 Mitigation: Export with symbols
+      customArchiveName: AxiomMusicStudio_$(BUILD_NUMBER)
+
+  AxiomMusicStudio-Release:
+    build:
+      targets:
+        AxiomMusicStudio: all
+    run:
+      config: Release
+      # FP-27 Mitigation: No inject in release
+    archive:
+      config: Release

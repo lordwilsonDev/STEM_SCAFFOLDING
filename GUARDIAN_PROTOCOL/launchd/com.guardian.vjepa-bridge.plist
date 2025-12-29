@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.guardian.vjepa-bridge</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/lordwilson/STEM_SCAFFOLDING/GUARDIAN_PROTOCOL/vjepa_bridge_server.py</string>
+    </array>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>VJEPA_PORT</key>
+        <string>8765</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+        <key>Crashed</key>
+        <true/>
+    </dict>
+    
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    
+    <key>StandardOutPath</key>
+    <string>/tmp/vjepa-bridge.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/tmp/vjepa-bridge.error.log</string>
+    
+    <key>Comment</key>
+    <string>V-JEPA Python Bridge for Guardian Protocol</string>
+</dict>
+</plist>

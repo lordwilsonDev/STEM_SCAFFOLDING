@@ -1,0 +1,21 @@
+dependencies: []
+environment:
+  MAX_MEMORY_MB: '512'
+  MINIMAL_MODE: 'true'
+files:
+  edge_optimizer.py: '# Edge deployment utilities'
+invocation:
+  command: stem generate --stencil minimal --name <system_name>
+  shorthand: minimal
+layers:
+  emphasis:
+  - Layer_02_Substrate
+  - Layer_05_CodeBrain
+  suppress:
+  - Layer_07_Oracle
+  - Layer_08_Swarm
+  - Layer_11_Dreams
+stencil:
+  description: Smallest possible footprint for edge deployment
+  id: minimal
+  name: Minimal Core

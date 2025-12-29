@@ -1,0 +1,173 @@
+{
+    "schemaVersion": 1,
+    "configProperties": {
+        "name": "MoIE Fortress Command Center"
+    },
+    "categories": [
+        {
+            "id": "ai-services",
+            "name": "🧠 AI Services",
+            "position": 0
+        },
+        {
+            "id": "infrastructure",
+            "name": "🏗️ Infrastructure",
+            "position": 1
+        },
+        {
+            "id": "monitoring",
+            "name": "📊 Monitoring",
+            "position": 2
+        },
+        {
+            "id": "development",
+            "name": "💻 Development",
+            "position": 3
+        }
+    ],
+    "apps": [
+        {
+            "id": "ollama",
+            "name": "Ollama",
+            "url": "http://localhost:11434",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "mlx-server",
+            "name": "MLX CodeBrain (8005)",
+            "url": "http://localhost:8005",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "dashboard-8100",
+            "name": "Dashboard API (8100)",
+            "url": "http://localhost:8100",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "api-8200",
+            "name": "API Server (8200)",
+            "url": "http://localhost:8200",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "redis",
+            "name": "Redis (6379)",
+            "url": "http://localhost:6379",
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "postgres",
+            "name": "PostgreSQL (5432)",
+            "url": "http://localhost:5432",
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "websocket",
+            "name": "WebSocket (8765)",
+            "url": "http://localhost:8765",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "flask-dev",
+            "name": "Flask Dev (5000)",
+            "url": "http://localhost:5000",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "agent-5001",
+            "name": "Agent 1 (5001)",
+            "url": "http://localhost:5001",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "agent-5002",
+            "name": "Agent 2 (5002)",
+            "url": "http://localhost:5002",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "trace-agent",
+            "name": "Trace Agent (8126)",
+            "url": "http://localhost:8126",
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "process-agent",
+            "name": "Process Agent (6062)",
+            "url": "http://localhost:6062",
+            "network": {
+                "enabledStatusChecker": true
+            }
+        },
+        {
+            "id": "grafana",
+            "name": "Metrics (9090)",
+            "url": "http://localhost:9090",
+            "behaviour": {
+                "isOpeningNewTab": true
+            },
+            "network": {
+                "enabledStatusChecker": true
+            }
+        }
+    ],
+    "settings": {
+        "customization": {
+            "pageTitle": "MoIE Fortress",
+            "colors": {
+                "primary": "#7C3AED",
+                "background": "#0F172A"
+            }
+        },
+        "access": {
+            "allowGuests": true
+        }
+    }
+}

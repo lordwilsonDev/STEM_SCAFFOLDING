@@ -1,0 +1,240 @@
+# Sovereign AI Orchestrator - Configuration
+# This file contains all customizable settings for the system
+
+# =============================================================================
+# WORKER POOL CONFIGURATION
+# =============================================================================
+worker_pool:
+  # Number of pre-warmed worker processes
+  size: 4  # Recommended: Number of P-cores on M1 (4)
+  
+  # Recycle workers after this many tasks (prevents memory leaks)
+  recycle_after_tasks: 100
+  
+  # Maximum memory per worker (GB) - prevents OOM
+  max_memory_per_worker_gb: 3.0
+  
+  # Worker spawn timeout (seconds)
+  spawn_timeout_sec: 10.0
+  
+  # Enable P-core affinity (Mac M1 optimization)
+  enable_pcore_affinity: true
+
+# =============================================================================
+# TASK QUEUE CONFIGURATION
+# =============================================================================
+task_queue:
+  # Maximum queue size (0 = unlimited)
+  max_size: 1000
+  
+  # Task timeout (seconds, 0 = no timeout)
+  task_timeout_sec: 300.0
+  
+  # Enable task retry logic
+  enable_retry: true
+  
+  # Maximum retry attempts
+  max_retries: 3
+  
+  # Exponential backoff settings
+  retry_initial_delay_sec: 1.0
+  retry_max_delay_sec: 60.0
+  retry_backoff_multiplier: 2.0
+
+# =============================================================================
+# SOVEREIGNTY MONITORING
+# =============================================================================
+sovereignty:
+  # Interval for sovereignty checks (seconds)
+  check_interval_sec: 30
+  
+  # Enable automatic remediation
+  auto_remediation:  true
+  
+  # Target sovereignty score
+  target_score: 9.6
+  
+  # Enable asitop integration for real M4 metrics
+  use_asitop: true
+  
+  # P-core residency threshold (%)
+  pcore_residency_threshold: 85.0
+  
+  # Thermal threshold (°C)
+  thermal_threshold: 90.0
+
+# =============================================================================
+# METRICS COLLECTION
+# =============================================================================
+metrics:
+  # Database path for metrics storage
+  database_path: "data/lssi_metrics.db"
+  
+  # Metrics retention period (days)
+  retention_days: 30
+  
+  # Collection interval (seconds)
+  collection_interval_sec: 5
+  
+  # Enable Prometheus exporter
+  enable_prometheus: false
+  prometheus_port: 9090
+  
+  # Enable structured JSON logging
+  enable_structured_logging: true
+  structured_log_path: "logs/structured.jsonl"
+
+# =============================================================================
+# LOGGING CONFIGURATION
+# =============================================================================
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: "INFO"
+  
+  # Log directory
+  log_dir: "logs"
+  
+  # Maximum log file size (MB)
+  max_file_size_mb: 10
+  
+  # Number of backup log files to keep
+  backup_count: 5
+  
+  # Enable console output
+  console_output: true
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# =============================================================================
+# SHIS (SELF-HEALING IMMUNE SYSTEM)
+# =============================================================================
+shis:
+  # Enable SHIS
+  enabled: true
+  
+  # Monitoring interval (seconds)
+  monitor_interval_sec: 5
+  
+  # Maximum consecutive failures before alert
+  max_consecutive_failures: 3
+  
+  # Enable automatic worker restart
+  auto_restart_workers: true
+
+# =============================================================================
+# CONSTITUTIONAL AI
+# =============================================================================
+constitutional:
+  # Enable P=0 enforcement
+  enabled: true
+  
+  # Maximum allowed P value
+  max_p_value: 0.0
+  
+  # Enforcement mode (WARN, BLOCK, AUTO_FIX)
+  enforcement_mode: "AUTO_FIX"
+
+# ==============================================================================
+# CHAOS TESTING
+# =============================================================================
+chaos:
+  # Enable chaos testing in production
+  enabled_in_production: false
+  
+  # Chaos test schedule (cron format)
+  schedule: "0 2 * * 0"  # Weekly at 2 AM Sunday
+
+# =============================================================================
+# BACKUP CONFIGURATION
+# =============================================================================
+backup:
+  # Enable automatic backups
+  enabled: true
+  
+  # Backup directory
+  backup_dir: "~/sovereign_backups"
+  
+  # Backup schedule (cron format)
+  schedule: "0 0 * * *"  # Daily at midnight
+  
+  # Number of backups to retain
+  retention_count: 7
+
+# =============================================================================
+# PERFORMANCE TUNING
+# =============================================================================
+performance:
+  # Enable async worker pool (2-3x performance)
+  use_async_pool: true
+  
+  # Enable aggressive memory optimization
+  aggressive_memory_optimization: false
+  
+  # Enable JIT compilation (if available)
+  enable_jit: false
+
+# =============================================================================
+# ENVIRONMENT-SPECIFIC OVERRIDES
+# =============================================================================
+# These settings can be overridden based on environment
+environments:
+  development:
+    logging:
+      level: "DEBUG"
+    sovereignty:
+      check_interval_sec: 60  # Less frequent in dev
+    
+  staging:
+    sovereignty:
+      auto_remediation: true
+      check_interval_sec: 30
+    
+  production:
+    logging:
+      level: "WARNING"  # Less verbose in prod
+    sovereignty:
+      auto_remediation: true
+      check_interval_sec: 15  # More frequent checks
+    metrics:
+      enable_prometheus: true
+    backup:
+      enabled: true
+
+# =============================================================================
+# HARDWARE-SPECIFIC SETTINGS
+# =============================================================================
+hardware:
+  # Detected automatically but can be overridden
+  platform: "darwin"  # darwin (macOS), linux, windows
+  architecture: "arm64"  # arm64 (M1), x86_64
+  memory_gb: 16
+  cpu_cores: 8
+  
+  # M1-specific optimizations
+  m1_optimizations:
+    enabled: true
+    enforce_pcore_affinity: true
+    use_metal_acceleration: false  # For future GPU tasks
+
+# =============================================================================
+# ADVANCED SETTINGS (Expert Users Only)
+# =============================================================================
+advanced:
+  # Enable experimental features
+  experimental_features: false
+  
+  # Custom plugin directory
+  plugin_dir: "plugins"
+  
+  # Enable memory profiling
+  memory_profiling: false
+  
+  # Enable CPU profiling
+  cpu_profiling: false
+  
+  # Custom metric collectors (Python module paths)
+  custom_collectors: []
+  
+  # Custom remediation strategies
+  custom_remediations: []
