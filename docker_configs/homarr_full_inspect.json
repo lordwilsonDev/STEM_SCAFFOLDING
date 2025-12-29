@@ -1,0 +1,332 @@
+[
+    {
+        "Id": "0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5",
+        "Created": "2025-12-29T11:09:30.054005376Z",
+        "Path": "sh",
+        "Args": [
+            "./scripts/run.sh"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3247,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2025-12-29T11:09:30.122599209Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2025-12-29T22:47:31.141511884Z",
+                        "End": "2025-12-29T22:47:32.025408635Z",
+                        "ExitCode": 0,
+                        "Output": "2025-12-29 22:47:31 URL: http://localhost:7575/auth/login?redirectAfterLogin=/board 200 OK\n"
+                    },
+                    {
+                        "Start": "2025-12-29T22:47:42.043682167Z",
+                        "End": "2025-12-29T22:47:42.176561125Z",
+                        "ExitCode": 0,
+                        "Output": "2025-12-29 22:47:42 URL: http://localhost:7575/auth/login?redirectAfterLogin=/board 200 OK\n"
+                    },
+                    {
+                        "Start": "2025-12-29T22:47:52.178130088Z",
+                        "End": "2025-12-29T22:47:52.284957755Z",
+                        "ExitCode": 0,
+                        "Output": "2025-12-29 22:47:52 URL: http://localhost:7575/auth/login?redirectAfterLogin=/board 200 OK\n"
+                    },
+                    {
+                        "Start": "2025-12-29T22:48:02.286948176Z",
+                        "End": "2025-12-29T22:48:02.424907093Z",
+                        "ExitCode": 0,
+                        "Output": "2025-12-29 22:48:02 URL: http://localhost:7575/auth/login?redirectAfterLogin=/board 200 OK\n"
+                    },
+                    {
+                        "Start": "2025-12-29T22:48:12.426138792Z",
+                        "End": "2025-12-29T22:48:12.578694792Z",
+                        "ExitCode": 0,
+                        "Output": "2025-12-29 22:48:12 URL: http://localhost:7575/auth/login?redirectAfterLogin=/board 200 OK\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:737ec361ed248b6d2b62b037da816f283b0484e0b94bc9876945c7c602e7307c",
+        "ResolvConfPath": "/var/lib/docker/containers/0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5/hostname",
+        "HostsPath": "/var/lib/docker/containers/0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5/hosts",
+        "LogPath": "/var/lib/docker/containers/0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5/0903d8d20a3d6f3331fb8e0b08378687fd9720abf98843ffd67f0024d9e4a0e5-json.log",
+        "Name": "/homarr",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/Users/lordwilson/.homarr/icons:/app/public/icons",
+                "/Users/lordwilson/.homarr/data:/data",
+                "/var/run/docker.sock:/var/run/docker.sock",
+                "/Users/lordwilson/.homarr/configs:/app/data/configs"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "7575/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7575"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                12,
+                30
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": ""
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/var/run/docker.sock",
+                "Destination": "/var/run/docker.sock",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/lordwilson/.homarr/configs",
+                "Destination": "/app/data/configs",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/lordwilson/.homarr/icons",
+                "Destination": "/app/public/icons",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/lordwilson/.homarr/data",
+                "Destination": "/data",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "0903d8d20a3d",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "7575/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=20.2.0",
+                "YARN_VERSION=1.22.19",
+                "NEXT_TELEMETRY_DISABLED=1",
+                "NODE_ENV=production",
+                "NODE_OPTIONS=--no-experimental-fetch",
+                "PORT=7575",
+                "DATABASE_URL=file:/data/db.sqlite",
+                "AUTH_TRUST_HOST=true",
+                "NEXTAUTH_SECRET=NOT_IN_USE_BECAUSE_JWTS_ARE_UNUSED"
+            ],
+            "Cmd": null,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "wget --no-verbose --tries=1 --spider http://localhost:${PORT} || exit 1"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 5000000000,
+                "Retries": 3
+            },
+            "Image": "ghcr.io/ajnart/homarr:latest",
+            "Volumes": {
+                "/app/data/configs": {},
+                "/data": {}
+            },
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "sh",
+                "./scripts/run.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "org.opencontainers.image.created": "2025-08-02T17:26:49.372Z",
+                "org.opencontainers.image.description": "Customizable browser's home page to interact with your homeserver's Docker containers (e.g. Sonarr/Radarr)",
+                "org.opencontainers.image.licenses": "MIT",
+                "org.opencontainers.image.revision": "da138c5b549db1d8288679f449ea42d176c55f25",
+                "org.opencontainers.image.source": "https://github.com/ajnart/homarr",
+                "org.opencontainers.image.title": "homarr",
+                "org.opencontainers.image.url": "https://github.com/ajnart/homarr",
+                "org.opencontainers.image.version": "0.16.0"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "406d9ae8b31f3c8f9279fa4a7fdc8bf3f89bb5835eb14b12732c2e6daa2fe8d7",
+            "SandboxKey": "/var/run/docker/netns/406d9ae8b31f",
+            "Ports": {
+                "7575/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7575"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7575"
+                    }
+                ]
+            },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "3e:ac:9b:95:7c:78",
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "e1ae1a9fe7bcf0ec9449734ce4d170984bf17d71f24f60f560d342486f40a6c9",
+                    "EndpointID": "1584a14fb17160708ffef316c5ac00a4ade3af205055bb433644440885ebf956",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:4a143a57fd2bbee52198644a0e43ac03fce7907aab795e6c5c0745241f2977f4",
+            "size": 5997,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]
